@@ -2,6 +2,8 @@
 
 [Play the five-question browser quiz](https://andrewrober.github.io/which-feed-is-top-heavy/)
 
+[Compare both cutoffs in Vega-Lite](https://andrewrober.github.io/which-feed-is-top-heavy/vega/) and download the chart specification to reuse the selection pattern.
+
 A seven-minute warm-up for high-school statistics or news literacy. Students practice checking the numerator, the denominator, and what was actually counted before sharing a percentage. The quiz runs in one HTML file. It asks for no account and does not store students' answers. For offline use, save the `index.html` file and open it in a browser.
 
 ## Run the warm-up

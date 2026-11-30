@@ -1,0 +1,195 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "description": "Compare two cutoff definitions across three archived platform samples. The horizontal scale stays fixed as the selected rows change.",
+  "width": "container",
+  "height": 165,
+  "padding": 8,
+  "data": {
+    "values": [
+      {
+        "platform": "X",
+        "cutoff": "First 1,000",
+        "leading_accounts": 1000,
+        "archive_accounts": 100000,
+        "leading_follows": 13689467941,
+        "archive_follows": 52399884021,
+        "observation_dates": "2026-11-16 to 2026-11-20"
+      },
+      {
+        "platform": "X",
+        "cutoff": "Top 1%",
+        "leading_accounts": 1000,
+        "archive_accounts": 100000,
+        "leading_follows": 13689467941,
+        "archive_follows": 52399884021,
+        "observation_dates": "2026-11-16 to 2026-11-20"
+      },
+      {
+        "platform": "Facebook",
+        "cutoff": "First 1,000",
+        "leading_accounts": 1000,
+        "archive_accounts": 100000,
+        "leading_follows": 25264065885,
+        "archive_follows": 202658044483,
+        "observation_dates": "2026-11-16 to 2026-11-30"
+      },
+      {
+        "platform": "Facebook",
+        "cutoff": "Top 1%",
+        "leading_accounts": 1000,
+        "archive_accounts": 100000,
+        "leading_follows": 25264065885,
+        "archive_follows": 202658044483,
+        "observation_dates": "2026-11-16 to 2026-11-30"
+      },
+      {
+        "platform": "Instagram",
+        "cutoff": "First 1,000",
+        "leading_accounts": 1000,
+        "archive_accounts": 47921,
+        "leading_follows": 33210500000,
+        "archive_follows": 80777695772,
+        "observation_dates": "2026-11-16 to 2026-11-28"
+      },
+      {
+        "platform": "Instagram",
+        "cutoff": "Top 1%",
+        "leading_accounts": 480,
+        "archive_accounts": 47921,
+        "leading_follows": 25152500000,
+        "archive_follows": 80777695772,
+        "observation_dates": "2026-11-16 to 2026-11-28"
+      }
+    ]
+  },
+  "params": [
+    {
+      "name": "cutoffChoice",
+      "value": "Top 1%",
+      "bind": {
+        "input": "select",
+        "options": [
+          "Top 1%",
+          "First 1,000"
+        ],
+        "name": "Select accounts: "
+      }
+    }
+  ],
+  "transform": [
+    {
+      "filter": "datum.cutoff === cutoffChoice"
+    },
+    {
+      "calculate": "datum.leading_follows / datum.archive_follows",
+      "as": "follower_share"
+    }
+  ],
+  "encoding": {
+    "y": {
+      "field": "platform",
+      "type": "nominal",
+      "sort": [
+        "Instagram",
+        "X",
+        "Facebook"
+      ],
+      "axis": {
+        "title": null,
+        "ticks": false,
+        "domain": false,
+        "labelPadding": 8
+      }
+    },
+    "x": {
+      "field": "follower_share",
+      "type": "quantitative",
+      "scale": {
+        "domain": [
+          0,
+          0.5
+        ],
+        "nice": false
+      },
+      "axis": {
+        "title": "Share of summed follower counts",
+        "format": ".0%",
+        "tickCount": 6
+      }
+    }
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "bar",
+        "size": 27,
+        "color": "#1e4b70",
+        "cornerRadiusEnd": 3
+      },
+      "encoding": {
+        "tooltip": [
+          {
+            "field": "platform",
+            "title": "Sample"
+          },
+          {
+            "field": "cutoff",
+            "title": "Cutoff"
+          },
+          {
+            "field": "follower_share",
+            "type": "quantitative",
+            "format": ".1%",
+            "title": "Share"
+          },
+          {
+            "field": "leading_accounts",
+            "type": "quantitative",
+            "format": ",",
+            "title": "Accounts selected"
+          },
+          {
+            "field": "archive_accounts",
+            "type": "quantitative",
+            "format": ",",
+            "title": "Accounts in sample"
+          },
+          {
+            "field": "observation_dates",
+            "type": "nominal",
+            "title": "Observation dates (UTC)"
+          }
+        ]
+      }
+    },
+    {
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 6,
+        "fontSize": 13,
+        "fontWeight": 600,
+        "color": "#172a39"
+      },
+      "encoding": {
+        "text": {
+          "field": "follower_share",
+          "type": "quantitative",
+          "format": ".1%"
+        }
+      }
+    }
+  ],
+  "config": {
+    "view": {
+      "stroke": null
+    },
+    "axis": {
+      "gridColor": "#dae0e4",
+      "labelColor": "#263c4c",
+      "titleColor": "#263c4c",
+      "labelFontSize": 12,
+      "titleFontSize": 12
+    }
+  }
+}

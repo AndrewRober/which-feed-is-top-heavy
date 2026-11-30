@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>One cutoff, three platform samples</title>
+  <style>
+    body { margin: 0; color: #172a39; background: #f4f7fa; font: 1rem/1.5 system-ui, sans-serif; }
+    main { max-width: 44rem; margin: clamp(1rem, 7vw, 5rem) auto; padding: 0 1rem; }
+    h1 { font-size: clamp(1.9rem, 5vw, 3.1rem); line-height: 1.09; margin: 0 0 1rem; letter-spacing: -.035em; }
+    .chart { border: 1px solid #cedae4; border-radius: 12px; padding: 1rem .75rem; background: #fff; margin: 1.4rem 0; }
+    .chart form { margin: .4rem; }
+    select { font: inherit; padding: .35rem .5rem; border-color: #516f85; border-radius: 5px; background: #fff; color: inherit; }
+    :focus-visible { outline: 3px solid #16619e; outline-offset: 3px; }
+    a { color: #124f7b; }
+    details { padding: .7rem 0; border-block: 1px solid #cedae4; }
+    summary { font-weight: 650; cursor: pointer; }
+    table { border-collapse: collapse; width: 100%; margin: .5rem 0; }
+    th, td { border-bottom: 1px solid #cedae4; text-align: left; padding: .4rem .25rem; }
+    .note { color: #405868; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>One cutoff, three platform samples</h1>
+    <p>Compare the first 1,000 accounts with the top 1% of each sample. The chart keeps the same scale so you can see what changes when you switch the cutoff.</p>
+    <section class="chart" aria-label="Follower count concentration">
+      <div id="chart"></div>
+      <p id="chart-status" role="status">Loading the interactive chart.</p>
+    </section>
+    <details>
+      <summary>Read both cutoffs as a table</summary>
+      <table>
+        <thead><tr><th scope="col">Sample</th><th scope="col">Top 1%</th><th scope="col">First 1,000</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Instagram</th><td>31.1% (480)</td><td>41.1% (1,000)</td></tr>
+          <tr><th scope="row">X</th><td>26.1% (1,000)</td><td>26.1% (1,000)</td></tr>
+          <tr><th scope="row">Facebook</th><td>12.5% (1,000)</td><td>12.5% (1,000)</td></tr>
+        </tbody>
+      </table>
+      <p>The number in brackets is the count of selected accounts.</p>
+    </details>
+    <p class="note">The numerator sums follows for the selected accounts. The denominator sums follows for every account in that sample. The archive covers separate snapshots recorded November 16–28, 2026 UTC. One person can follow several accounts, so these percentages describe summed counts.</p>
+    <p><a href="cutoff.vl.json">Vega-Lite specification</a> · <a href="https://famemetric.com/en/research/follower-concentration?via=fm-vega-cutoff">Source report and CSV</a></p>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/vega@6.4.0/build/vega.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-lite@6.5.0/build/vega-lite.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-embed@7.4.0/build/vega-embed.min.js"></script>
+  <script>
+    const status = document.querySelector("#chart-status");
+    (async () => {
+      const chart = await vegaEmbed("#chart", "./cutoff.vl.json", {
+        renderer: "svg",
+        actions: false
+      });
+      const describeSelection = (_, cutoff) => {
+        status.textContent = cutoff === "Top 1%"
+          ? "Top 1% selects 480 Instagram accounts and 1,000 accounts each on X and Facebook."
+          : "The same 1,000-account cutoff is applied to all three samples.";
+      };
+      chart.view.addSignalListener("cutoffChoice", describeSelection);
+      describeSelection(null, chart.view.signal("cutoffChoice"));
+    })().catch(() => {
+      status.textContent = "The interactive chart is unavailable. Open the table below for both cutoffs.";
+    });
+  </script>
+</body>
+</html>
