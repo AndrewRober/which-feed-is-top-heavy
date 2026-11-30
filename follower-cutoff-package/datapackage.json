@@ -1,0 +1,129 @@
+{
+  "profile": "tabular-data-package",
+  "name": "famemetric-follower-cutoffs",
+  "title": "Follower concentration at comparable cutoffs",
+  "description": "Dated aggregate follower totals for leading rows of three tracked platform archives. Counts are summed follows within each archive. Observation dates and coverage differ by archive.",
+  "homepage": "https://famemetric.com/en/research/follower-concentration?via=fm-frictionless-data",
+  "sources": [
+    {
+      "title": "FameMetric original research report and methodology",
+      "path": "https://famemetric.com/en/research/follower-concentration?via=fm-frictionless-data"
+    }
+  ],
+  "resources": [
+    {
+      "name": "follower-concentration",
+      "path": "https://famemetric.com/data/research/follower-concentration.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "platform",
+            "type": "string",
+            "constraints": {
+              "enum": [
+                "instagram",
+                "facebook",
+                "x"
+              ],
+              "required": true
+            }
+          },
+          {
+            "name": "cutoff",
+            "type": "string",
+            "constraints": {
+              "enum": [
+                "fixed-rows",
+                "top-1-percent"
+              ],
+              "required": true
+            }
+          },
+          {
+            "name": "leading_rows",
+            "type": "integer",
+            "constraints": {
+              "minimum": 1,
+              "required": true
+            }
+          },
+          {
+            "name": "archive_rows",
+            "type": "integer",
+            "constraints": {
+              "minimum": 1,
+              "required": true
+            }
+          },
+          {
+            "name": "leading_followers",
+            "type": "integer",
+            "constraints": {
+              "minimum": 0,
+              "required": true
+            }
+          },
+          {
+            "name": "archive_followers",
+            "type": "integer",
+            "constraints": {
+              "minimum": 1,
+              "required": true
+            }
+          },
+          {
+            "name": "share",
+            "type": "number",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 1,
+              "required": true
+            },
+            "description": "Leading summed follower count divided by total summed follower count in the archive."
+          },
+          {
+            "name": "from_utc",
+            "type": "date",
+            "format": "%Y-%m-%d",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "to_utc",
+            "type": "date",
+            "format": "%Y-%m-%d",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "source_archive",
+            "type": "string",
+            "format": "uri",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "report_url",
+            "type": "string",
+            "format": "uri",
+            "constraints": {
+              "required": true
+            }
+          }
+        ],
+        "primaryKey": [
+          "platform",
+          "cutoff",
+          "leading_rows"
+        ]
+      }
+    }
+  ]
+}
