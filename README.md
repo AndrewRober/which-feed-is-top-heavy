@@ -42,3 +42,11 @@ The game is a single HTML file. It uses native buttons and moves focus to the ne
 Resize the outer browser window to phone width and play all five questions. The frame document needs its own viewport settings. Use Tab and Enter to select an answer, then Tab to reach the next-question button. Reload to check that the score resets. The quiz works with no cookies, storage, external assets or access to the parent page.
 
 Both optional source links are normal links. The minimal sandbox above keeps gameplay independent of those links. If your embed policy permits opening them in a new tab, add `allow-popups allow-popups-to-escape-sandbox` to the sandbox value. Otherwise, put a direct link to the quiz or source below your frame.
+
+## What changes when the cutoff changes?
+
+![Dot plot comparing both cutoffs. Instagram moves from 41.1% at 1,000 rows to 31.1% at 480 rows. X stays at 26.1%, and Facebook stays at 12.5%.](cutoff-change.png)
+
+Both cutoffs use the same archived observations. Instagram has 47,921 rows, so switching from the largest 1,000 rows to the largest 1% drops 520 rows from the numerator. The other archives have 100,000 rows each, so those two cutoffs select the same 1,000 rows. The horizontal position shows a share of summed follower counts. It is a comparison of definitions within each archive, and the movement on the chart represents that choice. The percentages cannot tell us how many distinct people saw a post.
+
+[Data and methods](https://famemetric.com/en/research/follower-concentration?via=fm-swd-cutoff)
