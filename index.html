@@ -158,8 +158,17 @@ node("replay").addEventListener("click", () => {
   node("result").hidden = true;
   showQuestion(true);
 });
+const publisherHost = document.referrer ? new URL(document.referrer).hostname : "";
+if (publisherHost === "slowden.com" || publisherHost === "www.slowden.com") {
+  for (const link of document.querySelectorAll('a[href*="via=fm-quiz-pages"]')) {
+    const target = new URL(link.href);
+    target.searchParams.set("via", "fm-slowden-quiz");
+    link.href = target.href;
+  }
+}
 showQuestion(false);
 </script>
 </body>
 </html>
+
 
