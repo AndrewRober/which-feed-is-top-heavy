@@ -159,10 +159,17 @@ node("replay").addEventListener("click", () => {
   showQuestion(true);
 });
 const publisherHost = document.referrer ? new URL(document.referrer).hostname : "";
+const publisherEntry = new URL(location.href).searchParams.get("publisher");
+let publisherCampaign;
 if (publisherHost === "slowden.com" || publisherHost === "www.slowden.com") {
+  publisherCampaign = "fm-slowden-quiz";
+} else if (publisherEntry === "fastplay" || publisherHost === "fastplaygames.com" || publisherHost === "www.fastplaygames.com") {
+  publisherCampaign = "fm-fastplay-quiz";
+}
+if (publisherCampaign) {
   for (const link of document.querySelectorAll('a[href*="via=fm-quiz-pages"]')) {
     const target = new URL(link.href);
-    target.searchParams.set("via", "fm-slowden-quiz");
+    target.searchParams.set("via", publisherCampaign);
     link.href = target.href;
   }
 }
