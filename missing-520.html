@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Missing 520 · FameMetric</title>
+<style>
+:root{color-scheme:dark;font:16px/1.5 system-ui;background:#10152a;color:#f0eeff}
+body{margin:0} main{max-width:47rem;margin:auto;padding:clamp(1rem,5vw,3rem)}
+h1{font-size:clamp(2.3rem,8vw,4.8rem);line-height:1;letter-spacing:-.07em;margin:.3em 0}
+p{max-width:53ch} .note{color:#c4c2db} button{font:inherit;color:inherit;background:#1f294b;border:1px solid #6c7192;padding:.55em .8em;border-radius:.45em;cursor:pointer} button[aria-pressed=true]{color:#10152a;background:#d7fd89;border-color:#d7fd89} :focus-visible{outline:3px solid #ffa9b2;outline-offset:4px} .controls{display:flex;gap:.5rem;flex-wrap:wrap}
+dl{background:#191e37;border-radius:1rem;padding:1rem;margin-block:1.1rem}.row+.row{margin-top:.85rem}.row dd{margin:0;display:flex;align-items:center;gap:.55rem}.track{display:block;width:100%;height:1.15rem;background:#313955;border-radius:.2rem;overflow:hidden}.bar{display:block;height:100%;background:var(--swatch,#b9a8ff);transition:width .3s ease}.value{width:3.8em;flex-shrink:0;text-align:right;font-variant-numeric:tabular-nums}.sample{font-size:.88rem;color:#c4c2db} a{color:#d7fd89;text-underline-offset:.17em}
+@media(prefers-reduced-motion:reduce){.bar{transition:none}}
+</style>
+<main>
+<h1>The Missing 520</h1>
+<p>How much of the observed following sits at the top? Switch cutoffs to see why one sample gains 520 accounts and the others stay put.</p>
+<div class="controls" role="group" aria-label="Choose which accounts to include">
+<button type="button" data-cutoff="percent" aria-pressed="true">Leading 1%</button>
+<button type="button" data-cutoff="fixed" aria-pressed="false">Leading 1,000 rows</button>
+</div>
+<dl id="chart" aria-label="Share of each sample's summed follower counts"></dl>
+<p id="comparison" class="note" role="status"></p>
+<p class="note">November 2026 snapshots. The bars show the share of summed follower counts within three different samples. The same person can follow multiple accounts.</p>
+<p><a id="source" href="https://famemetric.com/en/research/follower-concentration?via=fm-missing-520" target="_blank" rel="noopener">Original chart, dates and downloadable data</a></p>
+</main>
+<script>
+const samples = [{"name": "Instagram accounts", "color": "#fba2b3", "total": 47921, "percent": {"rows": 480, "share": 31.1}, "fixed": {"rows": 1000, "share": 41.1}}, {"name": "X accounts", "color": "#aeb7ff", "total": 100000, "percent": {"rows": 1000, "share": 26.1}, "fixed": {"rows": 1000, "share": 26.1}}, {"name": "Facebook pages", "color": "#8de7df", "total": 100000, "percent": {"rows": 1000, "share": 12.5}, "fixed": {"rows": 1000, "share": 12.5}}];
+const controls = document.querySelectorAll("[data-cutoff]");
+const chart = document.querySelector("#chart");
+const formatter = new Intl.NumberFormat("en");
+const rows = samples.map(({name,total,color}) => {
+    const row = document.createElement("div");
+    row.className = "row";
+    const label = document.createElement("dt");
+    label.textContent = name;
+    const measured = document.createElement("dd");
+    const track = document.createElement("span");
+    track.className = "track";
+    track.setAttribute("aria-hidden", "true");
+    const bar = document.createElement("span");
+    bar.className = "bar";
+    bar.style.setProperty("--swatch", color);
+    track.append(bar);
+    const value = document.createElement("strong");
+    value.className = "value";
+    measured.append(track, value);
+    const count = document.createElement("dd");
+    count.className = "sample";
+    row.append(label, measured, count);
+    chart.append(row);
+    return {bar, value, count, total};
+});
+function show(cutoff) {
+    controls.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.cutoff === cutoff)));
+    samples.forEach((sample, index) => {
+        const {rows: leading, share} = sample[cutoff];
+        const {bar,value,count,total} = rows[index];
+        bar.style.width = share + "%";
+        value.textContent = share.toFixed(1) + "%";
+        count.textContent = formatter.format(leading) + " of " + formatter.format(total) + " rows";
+    });
+    document.querySelector("#comparison").textContent = cutoff === "fixed"
+        ? "Instagram’s added 520 rows account for roughly another 10 percentage points."
+        : "Leading 1% means 480 Instagram rows versus 1,000 rows each on X and Facebook.";
+}
+controls.forEach(control => control.addEventListener("click", () => show(control.dataset.cutoff)));
+show("percent");
+</script>
+</html>
