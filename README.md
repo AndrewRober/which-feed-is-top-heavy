@@ -25,3 +25,20 @@ For a follow-up, ask students to compare `top-1-percent` across the three platfo
 [Source table, CSV, and methodology](https://famemetric.com/en/research/follower-concentration?via=fm-sift-worksheet)
 
 Made by FameMetric with OpenAI Codex.
+
+## Embed the quiz
+
+The game is a single HTML file. It uses native buttons and moves focus to the new question after each reveal, so the same controls work with a keyboard or touch. To test the embed, give the frame an accessible title and start with only scripts enabled:
+
+```html
+<iframe title="Which Feed Is Top-Heavy?"
+        src="https://andrewrober.github.io/which-feed-is-top-heavy/?publisher=gamedevjs"
+        sandbox="allow-scripts"
+        referrerpolicy="no-referrer"
+        style="width: 100%; height: 720px; border: 0">
+</iframe>
+```
+
+Resize the outer browser window to phone width and play all five questions. The frame document needs its own viewport settings. Use Tab and Enter to select an answer, then Tab to reach the next-question button. Reload to check that the score resets. The quiz works with no cookies, storage, external assets or access to the parent page.
+
+Both optional source links are normal links. The minimal sandbox above keeps gameplay independent of those links. If your embed policy permits opening them in a new tab, add `allow-popups allow-popups-to-escape-sandbox` to the sandbox value. Otherwise, put a direct link to the quiz or source below your frame.
