@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which Feed Is Top-Heavy?</title>
+<style>
+:root{color-scheme:dark;--ink:#f2fbff;--muted:#c4dfe7;--lime:#d5fd78;--shade:#102a3b;--line:#557481}
+*{box-sizing:border-box}
+body{margin:0;background:#092131;color:var(--ink);font:1rem/1.55 system-ui,sans-serif}
+main{max-width:45rem;margin:auto;padding:clamp(1rem,5vw,3.5rem)}
+.kicker{color:var(--lime);font-size:.8rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+h1{margin:.25rem 0;font-size:clamp(2rem,8vw,4.25rem);line-height:1.03;letter-spacing:-.06em}
+h2{line-height:1.22;font-size:clamp(1.35rem,5vw,2rem);margin:.25rem 0 1rem}
+.intro,footer,.muted{color:var(--muted)}
+section{background:var(--shade);border:1px solid var(--line);border-radius:1rem;padding:clamp(1rem,4vw,1.8rem);margin-top:1.5rem}
+.choices{display:grid;gap:.6rem}
+button,.play{font:inherit;font-weight:750;border:1px solid var(--line);border-radius:.6rem;padding:.7rem .9rem;min-height:44px;cursor:pointer}
+button{background:#163648;color:var(--ink);text-align:left}
+button:hover:not(:disabled){background:#21475b}
+button[aria-pressed=true]{border-color:var(--lime);background:#2b4650}
+button:disabled{cursor:default}
+button:focus-visible,a:focus-visible,h2:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+#next,.play{background:var(--lime);color:#18250c;border-color:var(--lime)}
+#next{margin-top:1rem}
+.play{display:inline-block;text-decoration:none}
+a{color:var(--lime)}
+.score{font-size:clamp(2.7rem,14vw,5rem);line-height:1;font-weight:850;letter-spacing:-.08em;color:var(--lime);margin:.5rem 0 1rem}
+.bar-row{display:grid;grid-template-columns:7rem 1fr 3.7rem;gap:.55rem;align-items:center;margin:.45rem 0;font-size:.9rem}
+.track{height:.75rem;background:#254555;border-radius:1rem;overflow:hidden}
+.bar{display:block;background:var(--lime);height:100%;border-radius:1rem}
+footer{margin-top:1.5rem;font-size:.86rem}
+progress{accent-color:var(--lime);width:100%}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<p class="kicker">FameMetric · five questions</p>
+<h1>Which Feed Is Top-Heavy?</h1>
+<p class="intro">Guess how much of the follower count sits at the top of three social-account samples. Every answer shows the numbers behind it.</p>
+<section aria-labelledby="prompt">
+<p id="round" class="kicker"></p>
+<progress id="progress" value="0" max="5" aria-label="Questions answered"></progress>
+<h2 id="prompt" tabindex="-1"></h2>
+<div id="choices" class="choices"></div>
+<p id="feedback" role="status"></p>
+<button id="next" type="button" hidden>Next question</button>
+<noscript>Enable JavaScript to play the quiz. The source data is linked below.</noscript>
+</section>
+<section id="result" aria-labelledby="summary" hidden>
+<h2 id="summary" tabindex="-1">Your score</h2>
+<p id="score" class="score"></p>
+<p>The chart shows the leading 1% of accounts as a share of the summed follower counts in each sample.</p>
+<div id="chart"></div>
+<p><a class="play" href="https://famemetric.com/en/gap?via=fm-quiz-pages" target="_blank" rel="noopener">Play today’s Guess the Gap</a></p>
+<button id="replay" type="button">Play again</button>
+</section>
+<footer>
+<p>The figures use FameMetric’s snapshot retrieved November 30, 2026. The samples contain tracked public accounts and have different sizes. Each percentage represents counted follows, which may include the same person multiple times.</p>
+<p><a href="https://famemetric.com/en/research/follower-concentration?via=fm-quiz-pages" target="_blank" rel="noopener">Source table and methodology</a> · Built by FameMetric with OpenAI Codex</p>
+</footer>
+</main>
+<script>
+const questions = [
+  { prompt:"Where did the leading 1% account for the largest share of counted follows?",
+    choices:["Facebook","Instagram","X"], answer:1,
+    detail:"Instagram led at 31.1%. X was at 26.1% and Facebook at 12.5% within the respective samples." },
+  { prompt:"What share of the observed X follower counts belonged to the leading 10,000 accounts?",
+    choices:["26.1%","39.2%","61.8%"], answer:2,
+    detail:"Those 10,000 X accounts accounted for 61.8% of the follower counts across 100,000 sampled accounts." },
+  { prompt:"How many of the 47,921 Instagram accounts were counted in the leading 1%?",
+    choices:["480 accounts","1,000 accounts","4,792 accounts"], answer:0,
+    detail:"One percent of 47,921 is 479.21. The cut rounds up to 480 whole accounts." },
+  { prompt:"Where did the leading 100 account for the smallest share of counted follows?",
+    choices:["X","Facebook","Instagram"], answer:1,
+    detail:"The top 100 represented 3.4% of the Facebook sample, 8.9% of the X sample, and 16.4% of the Instagram sample." },
+  { prompt:"What does a 31.1% share for the leading 1% of sampled Instagram accounts measure?",
+    choices:["Share of all Instagram users reached","Share of follower counts in the sample","Share of total video views"], answer:1,
+    detail:"It's the leading accounts' follower counts divided by the sum across the sample. Several accounts can count the same follower." }
+];
+const node = id => document.getElementById(id);
+const prompt = node("prompt");
+const choices = node("choices");
+const feedback = node("feedback");
+const next = node("next");
+let index = 0;
+let points = 0;
+let answered = false;
+
+function showQuestion(moveFocus) {
+  const question = questions[index];
+  answered = false;
+  node("round").textContent = 'Question ' + (index + 1) + ' of ' + questions.length;
+  prompt.textContent = question.prompt;
+  feedback.textContent = "";
+  next.hidden = true;
+  choices.replaceChildren();
+  question.choices.forEach((label, choice) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = label;
+    button.setAttribute("aria-pressed","false");
+    button.addEventListener("click", () => answer(question, choice, button));
+    choices.append(button);
+  });
+  if (moveFocus) prompt.focus();
+}
+function answer(question, choice, selected) {
+  if (answered) return;
+  answered = true;
+  const correct = choice === question.answer;
+  if (correct) points++;
+  selected.setAttribute("aria-pressed","true");
+  for (const button of choices.children) button.disabled = true;
+  feedback.textContent = (correct ? "Correct. " : "Answer: " + question.choices[question.answer] + ". ") + question.detail;
+  node("progress").value = index + 1;
+  next.textContent = index === questions.length - 1 ? "See my score" : "Next question";
+  next.hidden = false;
+  next.focus();
+}
+function showResult() {
+  node("score").textContent = points + " / " + questions.length;
+  node("result").hidden = false;
+  node("summary").focus();
+}
+for (const [platform, share] of [["Instagram",31.1],["X",26.1],["Facebook",12.5]]) {
+  const row = document.createElement("div");
+  row.className = "bar-row";
+  const label = document.createElement("span");
+  label.textContent = platform;
+  const track = document.createElement("span");
+  track.className = "track";
+  track.setAttribute("aria-hidden","true");
+  const bar = document.createElement("span");
+  bar.className = "bar";
+  bar.style.width = share + "%";
+  track.append(bar);
+  const amount = document.createElement("span");
+  amount.textContent = share.toFixed(1) + "%";
+  row.append(label,track,amount);
+  node("chart").append(row);
+}
+next.addEventListener("click", () => {
+  if (!answered) return;
+  if (index === questions.length - 1) {
+    next.hidden = true;
+    showResult();
+    return;
+  }
+  index++;
+  showQuestion(true);
+});
+node("replay").addEventListener("click", () => {
+  index = 0;
+  points = 0;
+  node("progress").value = 0;
+  node("result").hidden = true;
+  showQuestion(true);
+});
+showQuestion(false);
+</script>
+</body>
+</html>
+
