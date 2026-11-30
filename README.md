@@ -1,0 +1,27 @@
+# Which Feed Is Top-Heavy?
+
+[Play the five-question browser quiz](https://andrewrober.github.io/which-feed-is-top-heavy/)
+
+A seven-minute warm-up for high-school statistics or news literacy. Students practice checking the numerator, the denominator, and what was actually counted before sharing a percentage. The quiz runs in one HTML file. It asks for no account and does not store students' answers. For offline use, save the `index.html` file and open it in a browser.
+
+## Run the warm-up
+
+1. **Predict, one minute.** Put this hypothetical claim on the board: “The top 1% of Instagram accounts reach 31.1% of Instagram users.” Ask what evidence would be needed before repeating it.
+2. **Play, three minutes.** Have students answer the five questions in pairs. Pause after the last question and ask what the two numbers in the percentage calculation count.
+3. **Check, two minutes.** Compare the two Instagram rows below. In this snapshot, adding 520 accounts to the numerator changes its share from 31.1% to 41.1%. The denominator stays the same.
+4. **Rewrite, one minute.** Ask students to correct the opening claim and name one piece of missing evidence.
+
+| Instagram snapshot | Leading accounts | Sum for these accounts | Sum for all 47,921 tracked accounts | Share |
+| --- | ---: | ---: | ---: | ---: |
+| Top 1%, rounded up to a whole account | 480 | 25,152,500,000 | 80,777,695,772 | 31.1% |
+| Top 1,000 accounts | 1,000 | 33,210,500,000 | 80,777,695,772 | 41.1% |
+
+## Answer key
+
+A defensible rewrite is “In FameMetric's November snapshot, the leading 480 of the 47,921 tracked Instagram accounts accounted for about 31.1% of all follower counts summed across that sample.” The sample does not include every Instagram account. The same person can follow many of the sampled accounts, and some source counts are rounded. A measure of unique reach would need a defined audience, a time window, and evidence of which distinct users actually saw the content.
+
+For a follow-up, ask students to compare `top-1-percent` across the three platform samples, then explain why 1% corresponds to 480 Instagram records and 1,000 records in each larger sample. The file includes the snapshot dates and the full numbers. The classroom figures above are fixed to the quiz snapshot retrieved November 30, 2026. The linked report can update.
+
+[Source table, CSV, and methodology](https://famemetric.com/en/research/follower-concentration?via=fm-sift-worksheet)
+
+Made by FameMetric with OpenAI Codex.
