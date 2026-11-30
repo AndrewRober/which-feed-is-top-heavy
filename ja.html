@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>フォロワー数クイズ</title>
+<style>
+:root{color-scheme:dark;--ink:#f2fbff;--muted:#c4dfe7;--lime:#d5fd78;--shade:#102a3b;--line:#557481}
+*{box-sizing:border-box}
+body{margin:0;background:#092131;color:var(--ink);font:1rem/1.55 system-ui,sans-serif}
+main{max-width:45rem;margin:auto;padding:clamp(1rem,5vw,3.5rem)}
+.kicker{color:var(--lime);font-size:.8rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+h1{margin:.25rem 0;font-size:clamp(2rem,8vw,4.25rem);line-height:1.03;letter-spacing:0}
+h2{line-height:1.22;font-size:clamp(1.35rem,5vw,2rem);margin:.25rem 0 1rem}
+.intro,footer,.muted{color:var(--muted)}
+section{background:var(--shade);border:1px solid var(--line);border-radius:1rem;padding:clamp(1rem,4vw,1.8rem);margin-top:1.5rem}
+.choices{display:grid;gap:.6rem}
+button,.play{font:inherit;font-weight:750;border:1px solid var(--line);border-radius:.6rem;padding:.7rem .9rem;min-height:44px;cursor:pointer}
+button{background:#163648;color:var(--ink);text-align:left}
+button:hover:not(:disabled){background:#21475b}
+button[aria-pressed=true]{border-color:var(--lime);background:#2b4650}
+button:disabled{cursor:default}
+button:focus-visible,a:focus-visible,h2:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+#next,.play{background:var(--lime);color:#18250c;border-color:var(--lime)}
+#next{margin-top:1rem}
+.play{display:inline-block;text-decoration:none}
+a{color:var(--lime)}
+.score{font-size:clamp(2.7rem,14vw,5rem);line-height:1;font-weight:850;letter-spacing:-.08em;color:var(--lime);margin:.5rem 0 1rem}
+.bar-row{display:grid;grid-template-columns:7rem 1fr 3.7rem;gap:.55rem;align-items:center;margin:.45rem 0;font-size:.9rem}
+.track{height:.75rem;background:#254555;border-radius:1rem;overflow:hidden}
+.bar{display:block;background:var(--lime);height:100%;border-radius:1rem}
+footer{margin-top:1.5rem;font-size:.86rem}
+progress{accent-color:var(--lime);width:100%}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<p class="kicker">FameMetric · 全5問</p>
+<h1>フォロワー数クイズ</h1>
+<p class="intro">Instagram・X・Facebookで、上位のアカウントにフォロワー数はどれぐらい集中している？ 数字を予想して、答えの解説で確かめよう。</p>
+<section aria-labelledby="prompt">
+<p id="round" class="kicker"></p>
+<progress id="progress" value="0" max="5" aria-label="回答済みの問題数"></progress>
+<h2 id="prompt" tabindex="-1"></h2>
+<div id="choices" class="choices"></div>
+<p id="feedback" role="status"></p>
+<button id="next" type="button" hidden>次の問題へ</button>
+<noscript>クイズを遊ぶにはJavaScriptを有効にしてください。出典データは下のリンクから確認できます。</noscript>
+</section>
+<section id="result" aria-labelledby="summary" hidden>
+<h2 id="summary" tabindex="-1">あなたの結果</h2>
+<p id="score" class="score"></p>
+<p>各サービスの集計対象で、上位1%のアカウントのフォロワー数が、集計対象全体の合計に占める割合です。</p>
+<div id="chart"></div>
+<p><a class="play" href="https://famemetric.com/ja/charts?via=fm-game16-quiz" target="_blank" rel="noopener">SNSランキングを見る</a></p>
+<button id="replay" type="button">もう一度遊ぶ</button>
+</section>
+<footer>
+<p>FameMetricが2026年11月30日に取得した集計データを使用しています。対象は収録した公開アカウントで、件数はサービスごとに異なります。同じ人が複数のアカウントをフォローしている場合は、複数回数えられます。</p>
+<p><a href="https://famemetric.com/en/research/follower-concentration?via=fm-game16-quiz" target="_blank" rel="noopener">出典データと集計方法（英語）</a> · 制作：FameMetric（開発にOpenAI Codexを使用）</p>
+</footer>
+</main>
+<script>
+const questions = [
+  { prompt:"上位1%のアカウントが占めるフォロワー数の割合が、最も高かったのは？",
+    choices:["Facebook","Instagram","X"], answer:1,
+    detail:"各サービスの集計対象では、Instagramが31.1%で最も高く、Xは26.1%、Facebookは12.5%でした。" },
+  { prompt:"Xの集計対象で、上位1万アカウントのフォロワー数が全体に占める割合は？",
+    choices:["26.1%","39.2%","61.8%"], answer:2,
+    detail:"Xで集計した10万アカウントのうち、上位1万アカウントのフォロワー数が合計の61.8%を占めました。" },
+  { prompt:"Instagramの集計対象47,921アカウントのうち、上位1%として数えたのは何アカウント？",
+    choices:["480アカウント","1,000アカウント","4,792アカウント"], answer:0,
+    detail:"47,921の1%は479.21です。小数点以下を切り上げて、480アカウントとしました。" },
+  { prompt:"上位100アカウントが占めるフォロワー数の割合が、最も低かったのは？",
+    choices:["X","Facebook","Instagram"], answer:1,
+    detail:"各サービスの上位100アカウントの割合は、Facebookで3.4%、Xで8.9%、Instagramで16.4%でした。" },
+  { prompt:"Instagramの上位1%に関する「31.1%」は、何の割合？",
+    choices:["Instagramの全利用者のうち投稿が届いた人の割合","集計対象のフォロワー数の合計に占める割合","動画の総再生回数に占める割合"], answer:1,
+    detail:"上位アカウントのフォロワー数の合計を、集計対象全体のフォロワー数の合計で割ったものです。同じ人が複数回数えられることがあります。" }
+];
+const node = id => document.getElementById(id);
+const prompt = node("prompt");
+const choices = node("choices");
+const feedback = node("feedback");
+const next = node("next");
+let index = 0;
+let points = 0;
+let answered = false;
+
+function showQuestion(moveFocus) {
+  const question = questions[index];
+  answered = false;
+  node("round").textContent = (index + 1) + '問目 / 全' + questions.length + '問';
+  prompt.textContent = question.prompt;
+  feedback.textContent = "";
+  next.hidden = true;
+  choices.replaceChildren();
+  question.choices.forEach((label, choice) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = label;
+    button.setAttribute("aria-pressed","false");
+    button.addEventListener("click", () => answer(question, choice, button));
+    choices.append(button);
+  });
+  if (moveFocus) prompt.focus();
+}
+function answer(question, choice, selected) {
+  if (answered) return;
+  answered = true;
+  const correct = choice === question.answer;
+  if (correct) points++;
+  selected.setAttribute("aria-pressed","true");
+  for (const button of choices.children) button.disabled = true;
+  feedback.textContent = (correct ? "正解。 " : "正解は「" + question.choices[question.answer] + "」。 ") + question.detail;
+  node("progress").value = index + 1;
+  next.textContent = index === questions.length - 1 ? "結果を見る" : "次の問題へ";
+  next.hidden = false;
+  next.focus();
+}
+function showResult() {
+  node("score").textContent = points + " / " + questions.length;
+  node("result").hidden = false;
+  node("summary").focus();
+}
+for (const [platform, share] of [["Instagram",31.1],["X",26.1],["Facebook",12.5]]) {
+  const row = document.createElement("div");
+  row.className = "bar-row";
+  const label = document.createElement("span");
+  label.textContent = platform;
+  const track = document.createElement("span");
+  track.className = "track";
+  track.setAttribute("aria-hidden","true");
+  const bar = document.createElement("span");
+  bar.className = "bar";
+  bar.style.width = share + "%";
+  track.append(bar);
+  const amount = document.createElement("span");
+  amount.textContent = share.toFixed(1) + "%";
+  row.append(label,track,amount);
+  node("chart").append(row);
+}
+next.addEventListener("click", () => {
+  if (!answered) return;
+  if (index === questions.length - 1) {
+    next.hidden = true;
+    showResult();
+    return;
+  }
+  index++;
+  showQuestion(true);
+});
+node("replay").addEventListener("click", () => {
+  index = 0;
+  points = 0;
+  node("progress").value = 0;
+  node("result").hidden = true;
+  showQuestion(true);
+});
+document.addEventListener("keydown", event => {
+  if (event.key !== "Enter" || event.defaultPrevented || event.target !== document.body) return;
+  const answer = choices.querySelector("button:not(:disabled)");
+  if (!answer || !answer.getClientRects().length) return;
+  event.preventDefault();
+  answer.focus();
+});
+showQuestion(false);
+</script>
+</body>
+</html>
