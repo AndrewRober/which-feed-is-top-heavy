@@ -200,6 +200,9 @@ if (publisherEntry === "vibecruiser" || publisherHost === "vibecruiser.com" || p
 if (publisherEntry === "gamedevjs") {
   publisherCampaign = "fm-gamedevjs-quiz";
 }
+if (publisherEntry === "desklink" || publisherHost === "desklink.cc" || publisherHost === "www.desklink.cc") {
+  publisherCampaign = "fm-desklink-quiz";
+}
 if (publisherCampaign) {
   for (const link of document.querySelectorAll('a[href*="via=fm-quiz-pages"]')) {
     const target = new URL(link.href);
