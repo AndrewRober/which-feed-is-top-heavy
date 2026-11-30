@@ -49,4 +49,4 @@ Both optional source links are normal links. The minimal sandbox above keeps gam
 
 Both cutoffs use the same archived observations. Instagram has 47,921 rows, so switching from the largest 1,000 rows to the largest 1% drops 520 rows from the numerator. The other archives have 100,000 rows each, so those two cutoffs select the same 1,000 rows. The horizontal position shows a share of summed follower counts. It is a comparison of definitions within each archive, and the movement on the chart represents that choice. The percentages cannot tell us how many distinct people saw a post.
 
-[Data and methods](https://famemetric.com/en/research/follower-concentration?via=fm-swd-cutoff)
+[Data and methods](https://famemetric.com/en/research/follower-concentration?via=fm-sift-worksheet)
