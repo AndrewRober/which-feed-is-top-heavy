@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Run a DuckDB-Wasm query to compare exact-size, competition-rank, and distinct-value cutoffs on public follower-count data.">
+  <title>How many rows are in a top 100?</title>
+  <link rel="stylesheet" href="lab.css">
+  <link rel="icon" href="data:,">
+</head>
+<body>
+  <main>
+    <h1>How many rows are in a top 100?</h1>
+    <p class="intro">Change the cutoff. DuckDB runs the three rules in your browser against the same November 2026 sample of 3,036 matched profiles.</p>
+    <form id="controls">
+      <label for="cutoff">Cutoff</label>
+      <select id="cutoff" disabled>
+        <option value="20">20</option><option value="50">50</option><option value="99">99</option>
+        <option value="100" selected>100</option><option value="200">200</option>
+      </select>
+    </form>
+    <p id="status" role="status">Loading DuckDB and the data…</p>
+    <noscript><p>JavaScript is required to run the query. The source below has the original results and data.</p></noscript>
+    <table>
+      <caption>Accounts kept by each cutoff rule</caption>
+      <thead><tr><th scope="col">Platform</th><th scope="col">Exact size</th><th scope="col">Rank ≤ N</th><th scope="col">Distinct counts</th></tr></thead>
+      <tbody id="results"></tbody>
+    </table>
+    <p id="tie"></p>
+    <p>Exact size takes N rows. Rank ≤ N keeps ties at the competition-rank cutoff. Distinct counts includes every account in the N largest follower-count groups.</p>
+    <details>
+      <summary>Read the SQL</summary>
+      <pre id="query" tabindex="0"></pre>
+    </details>
+    <p>The table uses account counts grouped by displayed follower total, without names or handles. The snapshot covers November 16–28 UTC. Follower totals can be rounded, and the dataset contains a matched sample.</p>
+    <p><a href="https://famemetric.com/en/research/social-profile-coverage/ig-x?via=fm-duckdb-wasm#paired-rank-gaps">See the original FameMetric comparison and CSV</a></p>
+  </main>
+  <script type="module" src="lab.js"></script>
+</body>
+</html>

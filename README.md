@@ -50,3 +50,7 @@ Both optional source links are normal links. The minimal sandbox above keeps gam
 Both cutoffs use the same archived observations. Instagram has 47,921 rows, so switching from the largest 1,000 rows to the largest 1% drops 520 rows from the numerator. The other archives have 100,000 rows each, so those two cutoffs select the same 1,000 rows. The horizontal position shows a share of summed follower counts. It is a comparison of definitions within each archive, and the movement on the chart represents that choice. The percentages cannot tell us how many distinct people saw a post.
 
 [Data and methods](https://famemetric.com/en/research/follower-concentration?via=fm-sift-worksheet)
+
+## SQL lab for rank cutoffs
+
+[How many rows are in a top 100?](https://andrewrober.github.io/which-feed-is-top-heavy/rank-lab/) uses DuckDB-Wasm to compare exact size, competition rank and the first N distinct follower counts. Change the cutoff and open **Read the SQL** to see the executed query. The input is a small, dated frequency table derived from [FameMetric's November Instagram and X comparison](https://famemetric.com/en/research/social-profile-coverage/ig-x?via=fm-duckdb-wasm#paired-rank-gaps). It contains one row per platform and distinct follower count. Each platform's frequencies add up to 3,036. No account names or handles are included.
