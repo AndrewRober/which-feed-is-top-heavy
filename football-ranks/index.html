@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A RAWGraphs slope chart ranks the same seven footballers by observed follower counts on Instagram and X.">
+  <title>Seven footballers, two follower rankings | FameMetric</title>
+  <style>
+    :root {color-scheme: light; background: #f2f4f7; color: #172338;
+      font-family: system-ui, sans-serif; line-height: 1.5}
+    main {max-width: 48rem; margin: auto; padding: 2rem 1rem}
+    h1 {font-size: clamp(1.9rem, 5vw, 2.8rem); line-height: 1.12; max-width: 20ch}
+    h2 {font-size: 1.25rem}
+    p {max-width: 65ch}
+    figure {margin: 1.5rem 0; padding: .75rem 1rem; background: white;
+      border: 1px solid #cad3df; border-radius: .75rem}
+    .chart {overflow-x: auto}
+    .chart img {display: block; width: 100%; min-width: 35rem; height: auto}
+    figcaption {color: #34435c; font-size: .9rem}
+    table {border-collapse: collapse; width: 100%; background: white}
+    th, td {border-bottom: 1px solid #cad3df; padding: .55rem; text-align: left}
+    a {color: #154fa2}
+    a:focus-visible, .chart:focus-visible {outline: 3px solid #154fa2; outline-offset: 3px}
+  </style>
+</head>
+<body>
+<main>
+  <h1>Seven footballers, two follower rankings</h1>
+  <p>Within this same group, Ronaldinho ranks fourth on Instagram and seventh on X.
+    Mohamed Salah moves from seventh to fifth. The order changes with the platform.</p>
+  <figure>
+    <div class="chart" role="region" aria-label="Footballer rank chart" tabindex="0">
+      <img src="ranks.svg" width="640" height="320"
+        alt="Lines connect each player’s Instagram and X rank. Ronaldo and Neymar stay first and second. The exact ranks are in the table below.">
+    </div>
+    <figcaption>Rank 1 means the highest observed follower count in the seven-player sample.
+      FameMetric observations from November 16–19, 2026 UTC. The chart was rendered with RAWGraphs.</figcaption>
+  </figure>
+  <h2>The ranks in this sample</h2>
+  <table aria-label="Follower ranks by platform within the seven-player sample">
+    <thead><tr><th scope="col">Footballer</th><th scope="col">Instagram</th><th scope="col">X</th></tr></thead>
+    <tbody>
+      <tr><th scope='row'>Cristiano Ronaldo</th><td>1</td><td>1</td></tr>
+      <tr><th scope='row'>Neymar</th><td>2</td><td>2</td></tr>
+      <tr><th scope='row'>Kylian Mbappé</th><td>3</td><td>3</td></tr>
+      <tr><th scope='row'>Ronaldinho</th><td>4</td><td>7</td></tr>
+      <tr><th scope='row'>Karim Benzema</th><td>5</td><td>4</td></tr>
+      <tr><th scope='row'>Sergio Ramos</th><td>6</td><td>6</td></tr>
+      <tr><th scope='row'>Mohamed Salah</th><td>7</td><td>5</td></tr>
+    </tbody>
+  </table>
+  <p>Instagram counts include rounded observations. The figures measure follows at the stated dates.
+    A person can follow the same player on both platforms.</p>
+  <p><a href="https://famemetric.com/en/charts/ig/football-players?via=fm-rawgraphs#football-platform-comparison">See the observed counts, dates and method on FameMetric</a>
+    · <a href="https://famemetric.com/data/research/football-instagram-x.csv">Download the source CSV</a></p>
+</main>
+</body>
+</html>
