@@ -158,6 +158,13 @@ node("replay").addEventListener("click", () => {
   node("result").hidden = true;
   showQuestion(true);
 });
+if (new URL(location.href).searchParams.get("publisher") === "webgamejp") {
+  for (const link of document.querySelectorAll('a[href*="via=fm-game16-quiz"]')) {
+    const destination = new URL(link.href);
+    destination.searchParams.set("via", "fm-webgamejp-ja-quiz");
+    link.href = destination.href;
+  }
+}
 document.addEventListener("keydown", event => {
   if (event.key !== "Enter" || event.defaultPrevented || event.target !== document.body) return;
   const answer = choices.querySelector("button:not(:disabled)");
