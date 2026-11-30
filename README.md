@@ -54,3 +54,7 @@ Both cutoffs use the same archived observations. Instagram has 47,921 rows, so s
 ## SQL lab for rank cutoffs
 
 [How many rows are in a top 100?](https://andrewrober.github.io/which-feed-is-top-heavy/rank-lab/) uses DuckDB-Wasm to compare exact size, competition rank and the first N distinct follower counts. Change the cutoff and open **Read the SQL** to see the executed query. The input is a small, dated frequency table derived from [FameMetric's November Instagram and X comparison](https://famemetric.com/en/research/social-profile-coverage/ig-x?via=fm-duckdb-wasm#paired-rank-gaps). It contains one row per platform and distinct follower count. Each platform's frequencies add up to 3,036. No account names or handles are included.
+
+## Open the cutoff lesson in CODAP
+
+[Which cutoff is fair?](https://andrewrober.github.io/which-feed-is-top-heavy/codap/) is a 15-minute secondary statistics lesson on choosing a denominator, comparing percentage points, and writing an accurate headline. It includes a 12-row CSV, a CODAP import link, and an answer key.

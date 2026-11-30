@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which cutoff is fair? | FameMetric data lesson</title>
+<style>
+  body { color: #172239; background: #f5f6fa; font: 1rem/1.65 system-ui, sans-serif; margin: 0; }
+  main { max-width: 43rem; margin: auto; padding: 2rem 1.25rem 4rem; }
+  h1 { font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.12; margin-bottom: .6em; }
+  h2 { margin-top: 1.6em; }
+  a { color: #2d4293; text-underline-offset: .16em; }
+  code { overflow-wrap: anywhere; }
+  details { background: white; border: 1px solid #d8ddee; padding: 1rem; border-radius: .45rem; }
+  summary { cursor: pointer; font-weight: 700; }
+  li + li { margin-top: .8rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Which cutoff is fair?</h1>
+  <p>A 15-minute lesson for secondary statistics. Compare the top 1,000 accounts with the top 1% in three social media archives from November 2026.</p>
+  <p><a href="https://codap.concord.org/releases/latest/static/dg/en/cert/index.html?url=https%3A%2F%2Fandrewrober.github.io%2Fwhich-feed-is-top-heavy%2Fcodap%2Ffollower-cutoffs.csv">Open the data in CODAP</a> · <a href="follower-cutoffs.csv" download>Download the class CSV</a></p>
+  <p>If the table does not load, download the CSV and drag it onto a blank CODAP workspace. The exercise also works in a spreadsheet.</p>
+
+  <h2>Compare the cutoffs</h2>
+  <ol>
+    <li>Find the <code>fixed-rows</code> row with <code>leading_rows</code> equal to 1,000 and the <code>top-1-percent</code> row for each platform. Before calculating, predict which platforms will have identical rows under both rules and explain why.</li>
+    <li>Compute two percentages for each of the six rows. What share of archive rows is selected (<code>100 * leading_rows / archive_rows</code>)? What share of summed followers is held by those selected accounts (<code>100 * leading_followers / archive_followers</code>)? Report both to one decimal place.</li>
+    <li>For each platform, subtract the follower share for the top 1% from the share for the top 1,000. Explain the biggest change, using percentage points and the two selected row counts.</li>
+    <li>A draft headline says “1% of Instagram accounts reach 31% of users.” Rewrite it so it accurately describes both the sample and what was measured.</li>
+  </ol>
+
+  <details>
+    <summary>Teacher notes and answer key</summary>
+    <p>Give students two minutes to predict, eight minutes to calculate in pairs, and five minutes to compare headlines. Look for students using <code>archive_rows</code> as the denominator for the second calculation or reading a change in percentage points as a relative change.</p>
+    <p>On Instagram, 1,000 of 47,921 rows select 2.1% of accounts and 41.1% of summed followers. The 480 rows in the top-1% group select 1.0% of accounts and 31.1% of summed followers. The change is 10.0 percentage points when rounded. X and Facebook each have 100,000 rows, so both rules select the same 1,000. Their follower shares are 26.1% and 12.5%, respectively.</p>
+    <p>Possible headline: “The top 1% of accounts in FameMetric’s Instagram archive held 31.1% of its summed follower counts.” The archives vary in coverage and dates. The same person can follow several accounts, and counts neither identify unique people nor measure post reach.</p>
+    <p>Extension: if an editor has room for exactly 1,000 accounts, use a fixed count. If the question is about the same fraction of each archive, use a percentile. Ask the class for another situation where the two choices would diverge.</p>
+  </details>
+
+  <h2>Data and methods</h2>
+  <p>The class file contains 12 aggregate rows and no handles, profile names, or student information. Dates and counts come from the <a href="https://famemetric.com/en/research/follower-concentration?via=fm-codap-classroom#research-method">FameMetric report and original CSV</a>. Made by FameMetric with Codex assistance.</p>
+</main>
+</body>
+</html>
