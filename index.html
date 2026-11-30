@@ -167,6 +167,8 @@ if (publisherHost === "slowden.com" || publisherHost === "www.slowden.com") {
   publisherCampaign = "fm-fastplay-quiz";
 } else if (publisherEntry === "loveaigame" || publisherHost === "loveaigame.com" || publisherHost === "www.loveaigame.com") {
   publisherCampaign = "fm-loveaigame-quiz";
+} else if (publisherEntry === "antgames" || publisherHost === "antgames.ai" || publisherHost === "www.antgames.ai") {
+  publisherCampaign = "fm-antgames-quiz";
 }
 if (publisherCampaign) {
   for (const link of document.querySelectorAll('a[href*="via=fm-quiz-pages"]')) {
@@ -175,6 +177,13 @@ if (publisherCampaign) {
     link.href = target.href;
   }
 }
+document.addEventListener("keydown", event => {
+  if (event.key !== "Enter" || event.defaultPrevented || event.target !== document.body) return;
+  const answer = choices.querySelector("button:not(:disabled)");
+  if (!answer || !answer.getClientRects().length) return;
+  event.preventDefault();
+  answer.focus();
+});
 showQuestion(false);
 </script>
 </body>
