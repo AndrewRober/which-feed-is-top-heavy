@@ -182,6 +182,9 @@ if (publisherEntry === "quickwebgames" || publisherHost === "quickwebgames.com" 
 if (publisherEntry === "boredbutton" || publisherHost === "boredbutton.com" || publisherHost === "www.boredbutton.com") {
   publisherCampaign = "fm-bored-button-quiz";
 }
+if (publisherEntry === "mopoga" || publisherHost === "imopoga.com" || publisherHost === "www.imopoga.com") {
+  publisherCampaign = "fm-mopoga-quiz";
+}
 if (publisherCampaign) {
   for (const link of document.querySelectorAll('a[href*="via=fm-quiz-pages"]')) {
     const target = new URL(link.href);
