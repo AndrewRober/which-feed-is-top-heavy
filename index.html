@@ -188,6 +188,9 @@ if (publisherEntry === "mopoga" || publisherHost === "imopoga.com" || publisherH
 if (publisherEntry === "techtools" || publisherHost === "techtools.cz" || publisherHost === "www.techtools.cz") {
   publisherCampaign = "fm-techtools-quiz";
 }
+if (publisherEntry === "dreambit" || publisherHost === "dreambit.app" || publisherHost === "www.dreambit.app") {
+  publisherCampaign = "fm-dreambit-quiz";
+}
 if (publisherCampaign) {
   for (const link of document.querySelectorAll('a[href*="via=fm-quiz-pages"]')) {
     const target = new URL(link.href);
