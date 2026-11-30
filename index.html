@@ -176,6 +176,9 @@ if (publisherHost === "slowden.com" || publisherHost === "www.slowden.com") {
   } else if (publisherEntry === "antgames" || publisherHost === "antgames.ai" || publisherHost === "www.antgames.ai") {
   publisherCampaign = "fm-antgames-quiz";
 }
+if (publisherEntry === "quickwebgames" || publisherHost === "quickwebgames.com" || publisherHost === "www.quickwebgames.com") {
+  publisherCampaign = "fm-quickwebgames-quiz";
+}
 if (publisherCampaign) {
   for (const link of document.querySelectorAll('a[href*="via=fm-quiz-pages"]')) {
     const target = new URL(link.href);
