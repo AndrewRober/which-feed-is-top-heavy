@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El mismo número de cuentas, distintas proporciones | FameMetric</title>
+<style>
+  :root { color-scheme: light; font: 112.5%/1.55 system-ui, sans-serif; color: #1d1831; background: #f7f4ff; }
+  body { max-width: 44rem; margin: auto; padding: 1.5rem 1rem 3rem; }
+  h1 { max-width: 18ch; font-size: clamp(2rem, 6vw, 3.5rem); line-height: 1.1; margin: .5rem 0; }
+  p { margin: .75rem 0; }
+  a { color: #522ba1; }
+  details { background: white; border: 1px solid #d9cbed; border-radius: .6rem; margin: 1rem 0; padding: .7rem 1rem; }
+  summary { cursor: pointer; font-weight: 700; padding: .25rem 0; }
+  :focus-visible { outline: 3px solid #6938ca; outline-offset: 3px; }
+  .chart { margin: 1.5rem 0; }
+  .row { display: grid; grid-template-columns: minmax(6rem,8rem) minmax(0,1fr) 3.5rem; gap: .5rem; align-items: center; margin: .7rem 0; }
+  .track { display: block; background: #ede8f6; border-radius: .2rem; height: .75rem; }
+  .bar { display: block; width: var(--share); height: 100%; border-radius: .2rem; background: #6334b2; }
+  .row strong { text-align: right; font-variant-numeric: tabular-nums; }
+  .source { border-top: 1px solid #d9cbed; padding-top: .75rem; }
+</style>
+<main>
+  <h1>El mismo número de cuentas, distintas proporciones</h1>
+  <p>Una actividad de siete minutos para leer un gráfico. Proyecta las barras, pide una primera interpretación y abre las pistas en orden.</p>
+
+  <figure class="chart">
+    <figcaption>¿Qué podrían representar estos porcentajes?</figcaption>
+    <div class="row"><span>Muestra A</span><span class="track" aria-hidden="true"><span class="bar" style="--share:41.1%"></span></span><strong>41,1 %</strong></div>
+    <div class="row"><span>Muestra B</span><span class="track" aria-hidden="true"><span class="bar" style="--share:26.1%"></span></span><strong>26,1 %</strong></div>
+    <div class="row"><span>Muestra C</span><span class="track" aria-hidden="true"><span class="bar" style="--share:12.5%"></span></span><strong>12,5 %</strong></div>
+  </figure>
+  <p>¿Qué observas? ¿Qué necesitas saber antes de comparar las barras?</p>
+
+  <details>
+    <summary>¿Qué se está midiendo?</summary>
+    <p>Cada barra muestra qué parte de la suma de seguidores del archivo corresponde a sus 1.000 cuentas con más seguidores. A es Instagram, B es X y C es Facebook.</p>
+    <p>¿Por qué podría ser mayor un porcentaje si los tres grupos contienen 1.000 cuentas?</p>
+  </details>
+  <details>
+    <summary>¿Cuántas cuentas tiene cada archivo?</summary>
+    <p>El archivo de Instagram incluye 47.921 cuentas. El de X tiene 100.000 cuentas y el de Facebook, 100.000 páginas. Las primeras 1.000 filas son cerca del 2,1 % del archivo de Instagram y el 1 % de cada uno de los otros dos.</p>
+    <p>¿Qué barras esperas que cambien si tomamos el 1 % de las filas con más seguidores en cada archivo?</p>
+  </details>
+  <details>
+    <summary>¿Qué pasa si usamos el mismo porcentaje?</summary>
+    <p>Para Instagram, el corte del 1 % incluye 480 filas al redondear hacia arriba. Esas filas suman el 31,1 % del total de seguidores del archivo. X y Facebook se mantienen en 26,1 % y 12,5 %, porque el 1 % de 100.000 son 1.000 filas.</p>
+    <p>¿Qué corte usarías para comparar la concentración? ¿Qué límites mencionarías al publicar el gráfico?</p>
+  </details>
+  <details>
+    <summary>Revisa el pie del gráfico</summary>
+    <p>Una opción: «El 1 % de las cuentas con más seguidores en cada archivo reúne el 31,1 % de la suma de seguidores en Instagram, el 26,1 % en X y el 12,5 % en Facebook». Cada archivo cubre un conjunto distinto de cuentas. Una persona puede seguir varias cuentas y aparecer en varios contadores. El gráfico mide la concentración de las cifras observadas.</p>
+    <p>Observaciones de noviembre de 2026, en UTC: Instagram, del 16 al 28; X, del 16 al 20; Facebook, del 16 al 30. Los porcentajes se redondean a un decimal.</p>
+  </details>
+  <p class="source"><a href="https://famemetric.com/es/research/follower-concentration?via=fm-lectura-grafico">Gráfico, datos y metodología de FameMetric</a> · <a href="https://famemetric.com/data/research/follower-concentration.csv">Descargar el CSV</a> · <a href="./slow-reveal.html" hreflang="en" lang="en">English version</a></p>
+</main>
+</html>
