@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="サッカー選手のフォロワー数をヒントに、3つの部屋の謎を解く無料ブラウザゲーム。">
+<title>サッカー移籍室 · FameMetric</title>
+<style>
+  * { box-sizing: border-box }
+  :root { color-scheme: dark; font: 1rem/1.45 system-ui,sans-serif; color: #f2f7ff; background: #0d1623 }
+  body { margin: 0 }
+  main { width: min(100% - 2rem, 42rem); margin: clamp(1rem, 5vw, 3rem) auto }
+  h1 { font-size: clamp(2rem, 8vw, 3.75rem); line-height: 1; margin: .25rem 0 .65rem; letter-spacing: -.05em }
+  h2 { margin: 0 0 .35rem; font-size: clamp(1.45rem, 5vw, 2rem) }
+  p { margin: .35rem 0 .8rem }
+  header > p, .note { color: #b9cada }
+  .rooms { display: grid; grid-template-columns: repeat(3, 1fr); list-style: none; padding: 0; gap: .35rem; margin: 1.25rem 0 .6rem }
+  .rooms li { border-bottom: .22rem solid #41506a; padding: .3rem 0; color: #b9cada; font-size: .9rem }
+  .rooms [aria-current] { border-color: #89f0bf; color: #c0ffdc; font-weight: 800 }
+  section { background: #152339; border: 1px solid #405471; border-radius: 1rem; padding: clamp(1rem, 5vw, 2rem) }
+  [hidden] { display: none !important }
+  .clue { border-left: .25rem solid #8ecbff; padding-left: .75rem; margin: 1rem 0 }
+  .choices { display: grid; gap: .55rem }
+  .actions { display: flex; flex-wrap: wrap; gap: .55rem; padding-top: .65rem }
+  button { min-height: 44px; border: 1px solid #7895ad; border-radius: .55rem; padding: .55rem .85rem;
+    color: #f2f7ff; background: #223853; font: inherit; font-weight: 700; text-align: left; cursor: pointer }
+  button[aria-pressed="true"], .primary { background: #a5f6c9; color: #112619; border-color: #a5f6c9 }
+  button:disabled { cursor: default; opacity: .62 }
+  button:focus-visible, a:focus-visible { outline: 3px solid #ffdd86; outline-offset: 2px }
+  .choice-order { min-width: 1.8ch; display: inline-block; color: inherit }
+  .feedback { min-height: 1.5em; margin: .75rem 0 .25rem; color: #ffe0a4 }
+  .note { margin: 1rem 0; font-size: .875rem }
+  a { color: #a5e5ff }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>サッカー移籍室</h1>
+  <p>サッカー選手のフォロワー数を手がかりに、3つの部屋から脱出しよう。</p>
+</header>
+<ol class="rooms" aria-label="部屋">
+  <li aria-current="step">1 · 会見室</li><li>2 · 分析室</li><li>3 · 締切直前</li>
+</ol>
+<section data-room="0" aria-labelledby="press">
+  <h2 id="press" tabindex="-1">記者会見室</h2>
+  <p class="clue">InstagramでもXでも、1位はロナウド、2位はネイマールでした。Instagramではロナウジーニョが4位、サラーが7位でした。</p>
+  <p>両方で3位だったのは誰？</p>
+  <div class="choices">
+    <button type="button" data-pick="ronaldinho">ロナウジーニョ</button>
+    <button type="button" data-pick="mbappe">キリアン・エムバペ</button>
+    <button type="button" data-pick="salah">モハメド・サラー</button>
+  </div>
+  <p class="feedback" role="status"></p>
+  <div class="actions"><button type="button" class="primary" data-next hidden>分析室へ</button></div>
+</section>
+<section data-room="1" aria-labelledby="analysis" hidden>
+  <h2 id="analysis" tabindex="-1">データ分析室</h2>
+  <p class="clue">Xでのフォロワー数は、サラーが約1,952万人、ラモスが約1,897万人、ベンゼマが約2,100万人。</p>
+  <p>フォロワー数が多い順に、選手を選ぼう。</p>
+  <div class="choices">
+    <button type="button" data-sort="ramos" aria-pressed="false"><span class="choice-order"></span>セルヒオ・ラモス</button>
+    <button type="button" data-sort="benzema" aria-pressed="false"><span class="choice-order"></span>カリム・ベンゼマ</button>
+    <button type="button" data-sort="salah" aria-pressed="false"><span class="choice-order"></span>モハメド・サラー</button>
+  </div>
+  <p class="feedback" role="status"></p>
+  <div class="actions">
+    <button type="button" class="primary" data-check disabled>順番を確かめる</button>
+    <button type="button" data-clear>選び直す</button>
+    <button type="button" class="primary" data-next hidden>締切直前の部屋へ</button>
+  </div>
+</section>
+<section data-room="2" aria-labelledby="deadline" hidden>
+  <h2 id="deadline" tabindex="-1">移籍締切直前の部屋</h2>
+  <p class="clue">Instagram：ロナウジーニョ 約8,100万人、ラモス 約7,000万人、サラー 約6,800万人。X：サラー 約1,952万人、ラモス 約1,897万人、ロナウジーニョ 約1,831万人。</p>
+  <p>InstagramからXに切り替えると、ロナウジーニョを追い抜く選手は誰？ 2人選ぼう。</p>
+  <div class="choices">
+    <button type="button" data-pair="ronaldinho" aria-pressed="false">ロナウジーニョ</button>
+    <button type="button" data-pair="salah" aria-pressed="false">モハメド・サラー</button>
+    <button type="button" data-pair="ramos" aria-pressed="false">セルヒオ・ラモス</button>
+  </div>
+  <p class="feedback" role="status"></p>
+  <div class="actions">
+    <button type="button" class="primary" data-check disabled>出口を開ける</button>
+    <button type="button" data-reset hidden>もう一度遊ぶ</button>
+  </div>
+</section>
+<p class="note">順位は同じ7選手の中での比較です。フォロワー数は2026年11月16〜19日（UTC）の観測値で、一部は概数です。</p>
+<p><a href="https://famemetric.com/en/charts/ig/football-players?via=fm-game16#football-platform-comparison" target="_blank" rel="noopener">FameMetricの集計データを見る（英語）</a></p>
+</main>
+<script>
+const rooms = [...document.querySelectorAll("[data-room]")];
+const steps = [...document.querySelectorAll(".rooms li")];
+const order = [];
+let misses = 0;
+
+function show(index) {
+  rooms.forEach((room, number) => room.hidden = number !== index);
+  steps.forEach((step, number) => {
+    if (number === index) step.setAttribute("aria-current", "step");
+    else step.removeAttribute("aria-current");
+  });
+  rooms[index].querySelector("h2").focus();
+}
+
+rooms.forEach((room, index) => room.querySelector("[data-next]")?.addEventListener("click", () => show(index + 1)));
+const status = room => room.querySelector(".feedback");
+for (const pick of rooms[0].querySelectorAll("[data-pick]")) {
+  pick.addEventListener("click", () => {
+    if (pick.dataset.pick !== "mbappe") {
+      misses++;
+      status(rooms[0]).textContent = "もう一度。両方で同じ選手が3位です。";
+      return;
+    }
+    status(rooms[0]).textContent = "正解。エムバペが両方で3位でした。";
+    rooms[0].querySelectorAll("[data-pick]").forEach(button => button.disabled = true);
+    const next = rooms[0].querySelector("[data-next]");
+    next.hidden = false;
+    next.focus();
+  });
+}
+
+const sortButtons = [...rooms[1].querySelectorAll("[data-sort]")];
+const checkOrder = rooms[1].querySelector("[data-check]");
+function refreshOrder() {
+  sortButtons.forEach(button => {
+    const position = order.indexOf(button.dataset.sort);
+    button.setAttribute("aria-pressed", position >= 0);
+    button.querySelector(".choice-order").textContent = position < 0 ? "" : (position + 1) + ".";
+  });
+  checkOrder.disabled = order.length !== sortButtons.length;
+}
+sortButtons.forEach(button => button.addEventListener("click", () => {
+  const position = order.indexOf(button.dataset.sort);
+  if (position < 0) order.push(button.dataset.sort);
+  else order.splice(position, 1);
+  refreshOrder();
+}));
+rooms[1].querySelector("[data-clear]").addEventListener("click", () => {
+  order.length = 0;
+  refreshOrder();
+  sortButtons[0].focus();
+});
+checkOrder.addEventListener("click", () => {
+  if (order.join(",") !== "benzema,salah,ramos") {
+    misses++;
+    status(rooms[1]).textContent = "もう一度。一番多い選手を先頭に。選んだ名前をもう一度押すと順番を変えられます。";
+    return;
+  }
+  status(rooms[1]).textContent = "正解。ベンゼマ、サラー、ラモスの順です。";
+  sortButtons.forEach(button => button.disabled = true);
+  checkOrder.hidden = true;
+  rooms[1].querySelector("[data-clear]").hidden = true;
+  const next = rooms[1].querySelector("[data-next]");
+  next.hidden = false;
+  next.focus();
+});
+
+const pairButtons = [...rooms[2].querySelectorAll("[data-pair]")];
+const checkPair = rooms[2].querySelector("[data-check]");
+const selected = () => pairButtons.filter(button => button.getAttribute("aria-pressed") === "true");
+pairButtons.forEach(button => button.addEventListener("click", () => {
+  button.setAttribute("aria-pressed", button.getAttribute("aria-pressed") !== "true");
+  checkPair.disabled = selected().length !== 2;
+}));
+checkPair.addEventListener("click", () => {
+  if (selected().some(button => button.dataset.pair === "ronaldinho")) {
+    misses++;
+    status(rooms[2]).textContent = "もう一度。ロナウジーニョは追い抜かれた選手です。";
+    return;
+  }
+  status(rooms[2]).textContent = `脱出成功！ 3つの部屋をクリア。間違えた回数は ${misses} 回でした。`;
+  pairButtons.forEach(button => button.disabled = true);
+  checkPair.hidden = true;
+  const reset = rooms[2].querySelector("[data-reset]");
+  reset.hidden = false;
+  reset.focus();
+});
+rooms[2].querySelector("[data-reset]").addEventListener("click", () => location.reload());
+</script>
+</body>
+</html>
