@@ -6,6 +6,8 @@
 
 [See how seven footballers rank across Instagram and X](https://andrewrober.github.io/which-feed-is-top-heavy/football-ranks/) in a RAWGraphs slope chart with a text table and source CSV.
 
+[Compare Brazilian creator shortlists](https://andrewrober.github.io/which-feed-is-top-heavy/shortlist-overlap.html) with an Observable Plot and an accessible count table.
+
 [Play Transfer Rooms](https://andrewrober.github.io/which-feed-is-top-heavy/transfer-rooms/), a short football puzzle built for Slow Cook's Three Rooms prompt. [Japanese edition](https://andrewrober.github.io/which-feed-is-top-heavy/transfer-rooms/ja.html).
 
 A seven-minute warm-up for high-school statistics or news literacy. Students practice checking the numerator, the denominator, and what was actually counted before sharing a percentage. The quiz runs in one HTML file. It asks for no account and does not store students' answers. For offline use, save the `index.html` file and open it in a browser.

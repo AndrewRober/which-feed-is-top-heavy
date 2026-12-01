@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How far does a creator shortlist carry across platforms?</title>
+<meta name="description" content="Compare four Instagram and X rank cutoffs across 175 matched Brazilian creator profiles.">
+<style>
+  * { box-sizing: border-box }
+  :root { font: 16px/1.55 system-ui, sans-serif; color: #172536; background: #f9f8f3 }
+  main { max-width: 780px; margin: 2rem auto; padding: 0 1rem }
+  h1 { font-size: clamp(1.6rem, 5vw, 2.7rem); line-height: 1.12; max-width: 24ch }
+  a { color: #074871 }
+  #chart > svg { display: block; max-width: 100%; height: auto }
+  table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; font-size: .9rem; margin: 1rem 0 }
+  caption { text-align: left; font-weight: 700 }
+  th, td { padding: .35rem .2rem; border-bottom: 1px solid #bfcbd0; text-align: right }
+  th:first-child { text-align: left }
+  .key { display: flex; flex-wrap: wrap; gap: .35rem 1rem; list-style: none; padding: 0 }
+  .key span { display: inline-block; width: .8rem; height: .8rem; margin-right: .3rem; border-radius: .12rem; background: var(--key) }
+</style>
+</head>
+<body>
+<main>
+<h1>How far does a creator shortlist carry across platforms?</h1>
+<p>Among 175 matched Brazilian profiles in the November 2026 snapshot, five appeared in both platforms’ first ten ranks. At rank 100, 58 appeared in both.</p>
+<figure style="margin:0">
+  <figcaption>Profiles with Instagram or X rank at or below each cutoff</figcaption>
+  <ul class="key" aria-label="Chart legend">
+    <li><span style="--key:#17648b"></span>Instagram only</li>
+    <li><span style="--key:#127054"></span>Both</li>
+    <li><span style="--key:#9c5215"></span>X only</li>
+  </ul>
+  <div id="chart"></div>
+</figure>
+<table>
+  <caption>Matched profiles by cutoff</caption>
+  <thead><tr><th scope="col">Cutoff</th><th scope="col">Instagram only</th><th scope="col">Both</th><th scope="col">X only</th></tr></thead>
+  <tbody><tr><th scope="row">10</th><td>3</td><td>5</td><td>3</td></tr>
+<tr><th scope="row">20</th><td>7</td><td>11</td><td>6</td></tr>
+<tr><th scope="row">50</th><td>16</td><td>28</td><td>11</td></tr>
+<tr><th scope="row">100</th><td>29</td><td>58</td><td>16</td></tr></tbody>
+</table>
+<p>Rank 1 has the largest observed follower count. The original ranks come from each platform’s separate Brazil chart, so equal cutoffs can include different numbers of matched profiles. Observations span 2026-11-16 to 2026-11-20 UTC. The table counts profiles, and some follower counts used for ranking were rounded.</p>
+<p><a href="https://famemetric.com/en/research/brazil-audience-overlap?via=fm-observable-plot">Read the FameMetric report and methodology</a> · <a href="https://famemetric.com/data/research/brazil-audience-overlap.csv">Download the original CSV</a></p>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@observablehq/plot@0.6.19/dist/plot.umd.min.js"></script>
+<script>
+  const shortlists = [[10, 3, 5, 3], [20, 7, 11, 6], [50, 16, 28, 11], [100, 29, 58, 16]];
+  const categories = ["Instagram only", "Both", "X only"];
+  const colors = ["#17648b", "#127054", "#9c5215"];
+  const data = shortlists.flatMap(([limit, ...counts]) => {
+    let start = 0;
+    return counts.map((count, index) => {
+      const segment = {limit: String(limit), category: categories[index], count, start, end: start + count};
+      start = segment.end;
+      return segment;
+    });
+  });
+  const chart = document.querySelector("#chart");
+  function draw(width) {
+    const mark = Plot.barX(data, {
+      x1: "start", x2: "end", y: "limit", fill: "category",
+      title: d => `${d.category}: ${d.count} profiles`, insetLeft: .5, insetRight: .5
+    });
+    const plot = Plot.plot({
+      width, height: 225, marginLeft: 45, marginBottom: 45,
+      ariaLabel: "Creator shortlist overlap by rank cutoff",
+      ariaDescription: "The table below provides the plotted counts for all four cutoffs.",
+      color: {domain: categories, range: colors},
+      x: {domain: [0, 110], ticks: [0, 25, 50, 75, 100], grid: true, label: "Matched profiles"},
+      y: {domain: shortlists.map(row => String(row[0])), label: "Rank cutoff"},
+      marks: [mark]
+    });
+    chart.replaceChildren(plot);
+  }
+  if (typeof Plot !== "undefined") {
+    new ResizeObserver(([entry]) => {
+      const width = Math.floor(entry.contentRect.width);
+      if (width > 0) draw(width);
+    }).observe(chart);
+  }
+</script>
+</body>
+</html>
