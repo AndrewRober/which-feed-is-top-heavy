@@ -29,7 +29,8 @@ th { font-weight:650; overflow-wrap:anywhere }
 button { min-height:44px; border:1px solid #7895ad; border-radius:.55rem; padding:.48rem .63rem; color:#f2f7ff; background:#253b57; font:inherit; font-weight:730; text-align:left; cursor:pointer; overflow-wrap:anywhere }
 button[aria-pressed="true"],button.primary { background:#a5f6c9; color:#112619; border-color:#a5f6c9 }
 button:disabled { cursor:default; opacity:.65 }
-button:focus-visible { outline:3px solid #ffdd86; outline-offset:2px }
+a { color:#a5e5ff }
+button:focus-visible,a:focus-visible { outline:3px solid #ffdd86; outline-offset:2px }
 .actions { display:flex; flex-wrap:wrap; gap:.45rem; margin-top:.55rem }
 #feedback { min-height:1.46em; margin:.5rem 0 .1rem; color:#ffe0a4 }
 .note { margin:.65rem 0; font-size:.85rem }
@@ -239,6 +240,16 @@ get("next").addEventListener("click", () => {
   get("finish-title").focus();
 });
 get("replay").addEventListener("click", () => start(true));
+if (new URLSearchParams(location.search).get("publisher") === "gamesgg") {
+  const suggestion = document.createElement("p");
+  const link = document.createElement("a");
+  link.href = "https://famemetric.com/en/gap?via=fm-gamesgg-rooms";
+  link.textContent = "Try FameMetric’s daily follower-count puzzle";
+  link.target = "_blank";
+  link.rel = "noopener";
+  suggestion.append(link);
+  get("finish").append(suggestion);
+}
 start(false);
 </script>
 </body>
