@@ -240,10 +240,16 @@ get("next").addEventListener("click", () => {
   get("finish-title").focus();
 });
 get("replay").addEventListener("click", () => start(true));
-if (new URLSearchParams(location.search).get("publisher") === "gamesgg") {
+const credits = new Map([
+  ["gamesgg", "fm-gamesgg-rooms"],
+  ["escape-review", "fm-escape-review-rooms"],
+  ["escape-artist", "fm-escape-artist-rooms"]
+]);
+const credit = credits.get(new URLSearchParams(location.search).get("publisher"));
+if (credit) {
   const suggestion = document.createElement("p");
   const link = document.createElement("a");
-  link.href = "https://famemetric.com/en/gap?via=fm-gamesgg-rooms";
+  link.href = "https://famemetric.com/en/gap?via=" + credit;
   link.textContent = "Try FameMetric’s daily follower-count puzzle";
   link.target = "_blank";
   link.rel = "noopener";
