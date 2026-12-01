@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Escape three football puzzle rooms by comparing fictional players on the Blue and Gold supporter boards.">
+<title>Transfer Rooms: Fictional League · FameMetric</title>
+<style>
+  * { box-sizing: border-box }
+  :root { color-scheme: dark; font: 1rem/1.45 system-ui,sans-serif; color: #f2f7ff; background: #0d1623 }
+  body { margin: 0 }
+  main { width: min(100% - 2rem, 42rem); margin: clamp(1rem, 5vw, 3rem) auto }
+  h1 { font-size: clamp(2rem, 8vw, 3.75rem); line-height: 1; margin: .25rem 0 .65rem; letter-spacing: -.05em }
+  h2 { margin: 0 0 .35rem; font-size: clamp(1.45rem, 5vw, 2rem) }
+  p { margin: .35rem 0 .8rem }
+  header > p, .note { color: #b9cada }
+  .rooms { display: grid; grid-template-columns: repeat(3, 1fr); list-style: none; padding: 0; gap: .35rem; margin: 1.25rem 0 .6rem }
+  .rooms li { border-bottom: .22rem solid #41506a; padding: .3rem 0; color: #b9cada; font-size: .9rem }
+  .rooms [aria-current] { border-color: #89f0bf; color: #c0ffdc; font-weight: 800 }
+  section { background: #152339; border: 1px solid #405471; border-radius: 1rem; padding: clamp(1rem, 5vw, 2rem) }
+  [hidden] { display: none !important }
+  .clue { border-left: .25rem solid #8ecbff; padding-left: .75rem; margin: 1rem 0 }
+  .choices { display: grid; gap: .55rem }
+  .actions { display: flex; flex-wrap: wrap; gap: .55rem; padding-top: .65rem }
+  button { min-height: 44px; border: 1px solid #7895ad; border-radius: .55rem; padding: .55rem .85rem;
+    color: #f2f7ff; background: #223853; font: inherit; font-weight: 700; text-align: left; cursor: pointer }
+  button[aria-pressed="true"], .primary { background: #a5f6c9; color: #112619; border-color: #a5f6c9 }
+  button:disabled { cursor: default; opacity: .62 }
+  button:focus-visible, a:focus-visible { outline: 3px solid #ffdd86; outline-offset: 2px }
+  .choice-order { min-width: 1.8ch; display: inline-block; color: inherit }
+  .feedback { min-height: 1.5em; margin: .75rem 0 .25rem; color: #ffe0a4 }
+  .note { margin: 1rem 0; font-size: .875rem }
+  a { color: #a5e5ff }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>Transfer Rooms: Fictional League</h1>
+  <p>Solve three puzzles to unlock the exit. All players and scores in this league are fictional.</p>
+</header>
+<ol class="rooms" aria-label="Rooms">
+  <li aria-current="step">1 · Press</li><li>2 · Analysis</li><li>3 · Deadline</li>
+</ol>
+<section data-room="0" aria-labelledby="press">
+  <h2 id="press" tabindex="-1">The press room</h2>
+  <p class="clue">Comet was first and Monarch was second on the Blue and Gold supporter boards. Foxglove was fourth on the Blue Board and Lantern was seventh.</p>
+  <p>Of these three players, who could be third on both boards?</p>
+  <div class="choices">
+    <button type="button" data-pick="foxglove">Foxglove</button>
+    <button type="button" data-pick="starling">Starling</button>
+    <button type="button" data-pick="lantern">Lantern</button>
+  </div>
+  <p class="feedback" role="status"></p>
+  <div class="actions"><button type="button" class="primary" data-next hidden>Enter analysis room</button></div>
+</section>
+<section data-room="1" aria-labelledby="analysis" hidden>
+  <h2 id="analysis" tabindex="-1">The analysis room</h2>
+  <p class="clue">The Gold Board shows Lantern at 58,400 points, Prism at 52,900, and Atlas at 61,200.</p>
+  <p>Select the players from most points to fewest.</p>
+  <div class="choices">
+    <button type="button" data-sort="prism" aria-pressed="false"><span class="choice-order"></span>Prism</button>
+    <button type="button" data-sort="atlas" aria-pressed="false"><span class="choice-order"></span>Atlas</button>
+    <button type="button" data-sort="lantern" aria-pressed="false"><span class="choice-order"></span>Lantern</button>
+  </div>
+  <p class="feedback" role="status"></p>
+  <div class="actions">
+    <button type="button" class="primary" data-check disabled>Check order</button>
+    <button type="button" data-clear>Clear</button>
+    <button type="button" class="primary" data-next hidden>Enter deadline room</button>
+  </div>
+</section>
+<section data-room="2" aria-labelledby="deadline" hidden>
+  <h2 id="deadline" tabindex="-1">The deadline room</h2>
+  <p class="clue">Blue Board: Foxglove 121,000, Prism 103,000, Lantern 98,000. Gold Board: Lantern 58,400, Prism 52,900, Foxglove 48,700.</p>
+  <p>Choose the two players who sit below Foxglove on the Blue Board and above Foxglove on the Gold Board.</p>
+  <div class="choices">
+    <button type="button" data-pair="foxglove" aria-pressed="false">Foxglove</button>
+    <button type="button" data-pair="lantern" aria-pressed="false">Lantern</button>
+    <button type="button" data-pair="prism" aria-pressed="false">Prism</button>
+  </div>
+  <p class="feedback" role="status"></p>
+  <div class="actions">
+    <button type="button" class="primary" data-check disabled>Open exit</button>
+    <button type="button" data-reset hidden>Play again</button>
+  </div>
+</section>
+<p class="note">A puzzle by FameMetric.</p>
+</main>
+<script>
+const rooms = [...document.querySelectorAll("[data-room]")];
+const steps = [...document.querySelectorAll(".rooms li")];
+const order = [];
+let misses = 0;
+
+function show(index) {
+  rooms.forEach((room, number) => room.hidden = number !== index);
+  steps.forEach((step, number) => {
+    if (number === index) step.setAttribute("aria-current", "step");
+    else step.removeAttribute("aria-current");
+  });
+  rooms[index].querySelector("h2").focus();
+}
+
+rooms.forEach((room, index) => room.querySelector("[data-next]")?.addEventListener("click", () => show(index + 1)));
+const status = room => room.querySelector(".feedback");
+for (const pick of rooms[0].querySelectorAll("[data-pick]")) {
+  pick.addEventListener("click", () => {
+    if (pick.dataset.pick !== "starling") {
+      misses++;
+      status(rooms[0]).textContent = "Try again. Two of the options have already been placed on the Blue Board.";
+      return;
+    }
+    status(rooms[0]).textContent = "Correct. Starling is the only option who could be third on both boards.";
+    rooms[0].querySelectorAll("[data-pick]").forEach(button => button.disabled = true);
+    const next = rooms[0].querySelector("[data-next]");
+    next.hidden = false;
+    next.focus();
+  });
+}
+
+const sortButtons = [...rooms[1].querySelectorAll("[data-sort]")];
+const checkOrder = rooms[1].querySelector("[data-check]");
+function refreshOrder() {
+  sortButtons.forEach(button => {
+    const position = order.indexOf(button.dataset.sort);
+    button.setAttribute("aria-pressed", position >= 0);
+    button.querySelector(".choice-order").textContent = position < 0 ? "" : (position + 1) + ".";
+  });
+  checkOrder.disabled = order.length !== sortButtons.length;
+}
+sortButtons.forEach(button => button.addEventListener("click", () => {
+  const position = order.indexOf(button.dataset.sort);
+  if (position < 0) order.push(button.dataset.sort);
+  else order.splice(position, 1);
+  refreshOrder();
+}));
+rooms[1].querySelector("[data-clear]").addEventListener("click", () => {
+  order.length = 0;
+  refreshOrder();
+  sortButtons[0].focus();
+});
+checkOrder.addEventListener("click", () => {
+  if (order.join(",") !== "atlas,lantern,prism") {
+    misses++;
+    status(rooms[1]).textContent = "Try again. Put the largest number first. Select a name again to move it.";
+    return;
+  }
+  status(rooms[1]).textContent = "Correct. Atlas, Lantern, then Prism.";
+  sortButtons.forEach(button => button.disabled = true);
+  checkOrder.hidden = true;
+  rooms[1].querySelector("[data-clear]").hidden = true;
+  const next = rooms[1].querySelector("[data-next]");
+  next.hidden = false;
+  next.focus();
+});
+
+const pairButtons = [...rooms[2].querySelectorAll("[data-pair]")];
+const checkPair = rooms[2].querySelector("[data-check]");
+const selected = () => pairButtons.filter(button => button.getAttribute("aria-pressed") === "true");
+pairButtons.forEach(button => button.addEventListener("click", () => {
+  button.setAttribute("aria-pressed", button.getAttribute("aria-pressed") !== "true");
+  checkPair.disabled = selected().length !== 2;
+}));
+checkPair.addEventListener("click", () => {
+  if (selected().some(button => button.dataset.pair === "foxglove")) {
+    misses++;
+    status(rooms[2]).textContent = "Try again. Pick the two players who moved ahead of Foxglove.";
+    return;
+  }
+  const retry = misses === 1 ? "retry" : "retries";
+  status(rooms[2]).textContent = "Exit unlocked. Three rooms solved with " + misses + " " + retry + ".";
+  pairButtons.forEach(button => button.disabled = true);
+  checkPair.hidden = true;
+  const reset = rooms[2].querySelector("[data-reset]");
+  reset.hidden = false;
+  reset.focus();
+});
+rooms[2].querySelector("[data-reset]").addEventListener("click", () => location.reload());
+</script>
+</body>
+</html>
