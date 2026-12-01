@@ -175,6 +175,16 @@ checkPair.addEventListener("click", () => {
   const reset = rooms[2].querySelector("[data-reset]");
   reset.hidden = false;
   reset.focus();
+  if (new URLSearchParams(location.search).get("publisher") === "yeoul") {
+    const sourceText = document.createElement("p");
+    const source = document.createElement("a");
+    source.href = "https://famemetric.com/pt/research/brazil-audience-overlap?via=fm-yeoul-rooms";
+    source.textContent = "Compare os perfis reais no estudo da FameMetric";
+    source.target = "_blank";
+    source.rel = "noopener";
+    sourceText.append(source);
+    rooms[2].append(sourceText);
+  }
 });
 rooms[2].querySelector("[data-reset]").addEventListener("click", () => location.reload());
 </script>

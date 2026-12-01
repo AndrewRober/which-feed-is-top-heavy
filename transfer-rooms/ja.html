@@ -86,9 +86,15 @@
   </div>
 </section>
 <p class="note">順位は同じ7選手の中での比較です。フォロワー数は2026年11月16〜19日（UTC）の観測値で、一部は概数です。</p>
-<p><a href="https://famemetric.com/en/charts/ig/football-players?via=fm-game16#football-platform-comparison" target="_blank" rel="noopener">FameMetricの集計データを見る（英語）</a></p>
+<p><a id="source-report" href="https://famemetric.com/en/charts/ig/football-players?via=fm-game16#football-platform-comparison" target="_blank" rel="noopener">FameMetricの集計データを見る（英語）</a></p>
 </main>
 <script>
+if (new URLSearchParams(location.search).get("publisher") === "webgamejp") {
+  const source = document.getElementById("source-report");
+  const report = new URL(source.href);
+  report.searchParams.set("via", "fm-webgamejp-rooms");
+  source.href = report.href;
+}
 const rooms = [...document.querySelectorAll("[data-room]")];
 const steps = [...document.querySelectorAll(".rooms li")];
 const order = [];
