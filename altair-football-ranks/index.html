@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How seven footballers rank on Instagram and X</title>
+  <style>
+    body { margin: 0; color: #152d34; background: #f1f6f4; font: 1rem/1.55 system-ui, sans-serif; }
+    main { max-width: 45rem; margin: clamp(1.2rem, 6vw, 4rem) auto; padding: 0 1rem; }
+    h1 { font-size: clamp(2rem, 6vw, 3rem); line-height: 1.1; letter-spacing: -.035em; }
+    h2 { font-size: 1.25rem; }
+    .chart { padding: .75rem; border: 1px solid #b9cec7; border-radius: .75rem; background: white; }
+    #chart { display: block; width: 100%; }
+    select { font: inherit; max-width: 100%; padding: .3rem .5rem; }
+    a { color: #07564e; }
+    :focus-visible { outline: 3px solid #217d70; outline-offset: 2px; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border-bottom: 1px solid #b9cec7; padding: .45rem .35rem; text-align: left; }
+    .links a { display: inline-block; margin: 0 .75rem .4rem 0; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>How seven footballers rank on Instagram and X</h1>
+    <p>Follow a line to see how a player’s position changes. Use the dropdown to highlight one player while keeping the other six in view.</p>
+    <section class="chart" aria-label="Interactive rank chart">
+      <div id="chart"></div>
+      <p id="chart-status" role="status">The table below shows both ranks.</p>
+    </section>
+    <h2>Ranks within the seven-player sample</h2>
+    <table>
+      <thead><tr><th scope="col">Player</th><th scope="col">Instagram</th><th scope="col">X</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Cristiano Ronaldo</th><td>1</td><td>1</td></tr>
+        <tr><th scope="row">Neymar</th><td>2</td><td>2</td></tr>
+        <tr><th scope="row">Kylian Mbappé</th><td>3</td><td>3</td></tr>
+        <tr><th scope="row">Ronaldinho</th><td>4</td><td>7</td></tr>
+        <tr><th scope="row">Karim Benzema</th><td>5</td><td>4</td></tr>
+        <tr><th scope="row">Sergio Ramos</th><td>6</td><td>6</td></tr>
+        <tr><th scope="row">Mohamed Salah</th><td>7</td><td>5</td></tr>
+      </tbody>
+    </table>
+    <p>The chart ranks the same seven accounts on each platform using observations from November 16–19, 2026 UTC. Instagram readings are rounded. The ranks have a different scope from the full Instagram chart.</p>
+    <p class="links">
+      <a href="https://famemetric.com/en/charts/ig/football-players?via=fm-altair-football#football-platform-comparison">FameMetric data and definitions</a>
+      <a href="observations.csv">Snapshot CSV</a>
+      <a href="build.py">Altair source</a>
+    </p>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/vega@6.4.0/build/vega.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-lite@6.5.0/build/vega-lite.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-embed@7.4.0/build/vega-embed.min.js"></script>
+  <script>
+    const status = document.getElementById("chart-status");
+    (async () => {
+      const chart = await vegaEmbed("#chart", "ranks.vl.json", { renderer: "svg", actions: false });
+      const update = (_, player) => {
+        const cells = [...document.querySelectorAll("tbody tr")]
+          .find(row => row.cells[0].textContent === player)?.cells;
+        status.textContent = cells
+          ? player + " ranks " + cells[1].textContent + " on Instagram and " + cells[2].textContent + " on X."
+          : "Showing all seven players.";
+      };
+      chart.view.addSignalListener("playerChoice", update);
+      update(null, chart.view.signal("playerChoice"));
+    })().catch(() => {
+      status.textContent = "The interactive chart is unavailable. Both ranks are in the table below.";
+    });
+  </script>
+</body>
+</html>
