@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Who accounts for the follower total? · Chart.js example</title>
+<style>
+  html { color-scheme: light; }
+  body { margin:0; color:#182436; background:#f3f6fa; font:16px/1.55 system-ui,sans-serif; }
+  main { max-width:970px; margin:0 auto; padding:clamp(16px,4vw,48px); }
+  h1 { font-size:clamp(1.8rem,5vw,3rem); line-height:1.08; margin:0 0 0.6em; }
+  .panel { padding:clamp(12px,3vw,26px); background:white; border:1px solid #cad3e0; border-radius:10px; }
+  #plot { position:relative; height:260px; }
+  label { display:block; font-weight:700; margin-bottom:0.3em; }
+  select { max-width:100%; font:inherit; padding:.4em; }
+  #reading { min-height:3em; margin:.65em 0 0; }
+  table { border-collapse:collapse; width:100%; font-variant-numeric:tabular-nums; }
+  caption { text-align:left; font-weight:bold; margin:1rem 0 .3rem; }
+  td,th { border-bottom:1px solid #cad3e0; padding:0.45em; text-align:right; }
+  th:first-child { text-align:left; }
+  a { color:#144e96; }
+</style>
+<main>
+  <h1>Who accounts for the follower total?</h1>
+  <p>Keep the same 100 leading accounts and switch the denominator. Each bar shows their share of the combined follower counts on that platform.</p>
+  <section class="panel" id="interactive" hidden>
+    <label for="denominator">Accounts included in the total</label>
+    <select id="denominator">
+      <option value="thousand">First 1,000 accounts</option>
+      <option value="archive">All accounts in each archive</option>
+    </select>
+    <div id="plot">
+      <canvas id="chart" role="img" aria-label="Horizontal stacked chart of followers of the top 100 accounts and the remaining accounts" aria-describedby="reading">
+        Use the table below for all values.
+      </canvas>
+    </div>
+    <p id="reading" aria-live="polite"></p>
+  </section>
+  <table id="shares">
+    <caption>Top 100 accounts as a share of each follower total</caption>
+    <thead><tr><th scope="col">Platform</th><th scope="col">First 1,000</th><th scope="col">Full archive</th></tr></thead>
+    <tbody>
+      <tr data-top="13249500000" data-thousand="33210500000" data-archive="80777695772"><th scope="row">Instagram</th><td>39.9%</td><td>16.4%</td></tr>
+      <tr data-top="4657349349" data-thousand="13689467941" data-archive="52399884021"><th scope="row">X</th><td>34.0%</td><td>8.9%</td></tr>
+      <tr data-top="6891896891" data-thousand="25264051923" data-archive="202658030521"><th scope="row">Facebook</th><td>27.3%</td><td>3.4%</td></tr>
+    </tbody>
+  </table>
+  <p>The underlying observations run from November 16 to December 1, 2026. Archive sizes are 47,921 for Instagram and 100,000 each for X and Facebook. The samples cover different accounts and capture dates. Follower counts can include the same person more than once.</p>
+  <p><a href="https://famemetric.com/en/research/follower-concentration?via=fm-chartjs-share">FameMetric research and methods</a> ·
+    <a href="https://famemetric.com/data/research/follower-concentration.csv">Download source CSV</a></p>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.2/dist/chart.umd.min.js" integrity="sha384-wFIO1nJgUOP2XDesMi2Xqyej8+jLnzOfBrJbdvz7Pp+UI88xOiL08fKFupi2KqR0" crossorigin="anonymous"></script>
+<script>
+  if (window.Chart) {
+    const rows = Array.from(document.querySelectorAll("#shares tbody tr"));
+    const labels = rows.map(row => row.cells[0].textContent);
+    const choice = document.getElementById("denominator");
+    const readings = document.getElementById("reading");
+    const percent = value => value.toFixed(1) + "%";
+    const share = row => 100 * Number(row.dataset.top) / Number(row.dataset[choice.value]);
+    const leading = { label: "First 100", data: [], backgroundColor: "#225ea8" };
+    const rest = { label: "Remaining accounts", data: [], backgroundColor: "#9bacc6" };
+    document.getElementById("interactive").hidden = false;
+    const chart = new Chart(document.getElementById("chart"), {
+      type: "bar",
+      data: { labels, datasets: [leading, rest] },
+      options: {
+        indexAxis: "y",
+        maintainAspectRatio: false,
+        animation: false,
+        scales: {
+          x: { stacked: true, min: 0, max: 100, ticks: { stepSize: 25, callback: value => value + "%" } },
+          y: { stacked: true }
+        },
+        plugins: {
+          legend: { onClick: null, labels: { boxWidth: 14 } },
+          tooltip: { callbacks: { label: point => point.dataset.label + " · " + percent(point.parsed.x) } }
+        }
+      }
+    });
+    function updateChart() {
+      const values = rows.map(share);
+      leading.data = values;
+      rest.data = values.map(value => 100 - value);
+      chart.update();
+      readings.textContent = "Top 100 share · " + labels.map((name, index) =>
+        name + " " + percent(values[index])).join(", ") + ".";
+    }
+    choice.addEventListener("change", updateChart);
+    updateChart();
+  }
+</script>
+</html>
