@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Compare shared channels in YouTube's 2026 U.S. and U.K. Top Creators lists in an interactive rank chart.">
+<title>YouTube’s 2026 creator ranks in the U.S. and U.K.</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0 auto; padding: 1.3rem; max-width: 47rem; color: #132c36; background: #f6f6ee; font: 1rem/1.55 system-ui,sans-serif; }
+  h1 { margin: .35rem 0; line-height: 1.12; font-size: clamp(1.75rem, 5vw, 3.1rem); }
+  ul { padding-left: 1.5rem; }
+  figure { margin: 1.2rem 0; padding: .85rem; border-radius: 1rem; background: #fff; border: 1px solid #cfdbd8; }
+  select { max-width: 100%; padding: .36rem; color: inherit; background: #fff; font: inherit; }
+  output { display: block; margin: .55rem 0; min-height: 3.2em; font-weight: 600; }
+  svg { display: block; width: 100%; height: auto; }
+  figcaption, footer { margin: .65rem 0; color: #3e5158; }
+  a { color: #06596a; text-underline-offset: .15em; }
+  :focus-visible { outline: 3px solid #b12b49; outline-offset: 3px; }
+  table { border-collapse: collapse; width: 100%; text-align: left; margin: .5rem 0 1.3rem; }
+  th, td { padding: .3rem .4rem; border-bottom: 1px solid #cfdbd8; }
+  summary { cursor: pointer; font-weight: 600; }
+</style>
+</head>
+<body>
+<main>
+<h1>Seven channels made both lists</h1>
+<p>Compare YouTube’s 2026 Top Creators in the U.S. and U.K. MrBeast ranked higher in the U.S. and IShowSpeed ranked higher in the U.K.</p>
+<figure id="interactive" hidden>
+  <label for="creator">Highlight a channel</label>
+  <select id="creator">
+    <option value="">All seven shared channels</option>
+  </select>
+  <output id="selection" for="creator" aria-live="polite"></output>
+  <svg id="ranks" viewBox="0 0 520 316" aria-hidden="true"></svg>
+  <figcaption>Rank 1 is at the top. The full tables below include channels that made only one list.</figcaption>
+</figure>
+<details open>
+  <summary>Full top-ten lists</summary>
+  <table id="source-ranks">
+    <thead><tr><th scope="col">Rank</th><th scope="col">United States</th><th scope="col">United Kingdom</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">1</th><td>LouisAyy</td><td>LouisAyy</td></tr>
+      <tr><th scope="row">2</th><td>Turning Point USA</td><td>IShowSpeed</td></tr>
+      <tr><th scope="row">3</th><td>MrBeast</td><td>His Story</td></tr>
+      <tr><th scope="row">4</th><td>His Story</td><td>Mat Armstrong</td></tr>
+      <tr><th scope="row">5</th><td>IShowSpeed</td><td>MrBeast</td></tr>
+      <tr><th scope="row">6</th><td>Serena Neel</td><td>Cadel and Mia</td></tr>
+      <tr><th scope="row">7</th><td>Cam2r</td><td>Friends From Work</td></tr>
+      <tr><th scope="row">8</th><td>Cadel and Mia</td><td>yoangelolo</td></tr>
+      <tr><th scope="row">9</th><td>yoangelolo</td><td>Tyler Vitelli</td></tr>
+      <tr><th scope="row">10</th><td>Tyler Vitelli</td><td>Foltyn</td></tr>
+    </tbody>
+  </table>
+</details>
+<p>YouTube ranked channels by subscribers gained in each country during 2026. The lists report ranks. They do not specify the gaps in subscriber gains, audience composition or campaign performance.</p>
+<ul>
+  <li><a href="https://blog.youtube/culture-and-trends/youtube-2026-top-creators-songs-podcasts-trends/">YouTube’s December 1 U.S. release</a></li>
+  <li><a href="https://services.google.com/fh/files/misc/tr26-lists-trends-report.pdf">YouTube’s country tables, including the United Kingdom</a></li>
+  <li><a href="https://famemetric.com/en/research/social-profile-coverage/ig-x?via=fm-d3-country-ranks#paired-rank-gaps">A separate comparison of Instagram and X rankings from FameMetric</a></li>
+</ul>
+</main>
+<footer>Built by FameMetric with D3 and Codex assistance.</footer>
+<script type="module">
+import { scaleLinear, select } from "https://cdn.jsdelivr.net/npm/d3@7.9.0/+esm";
+
+const rows = Array.from(document.querySelectorAll("#source-ranks tbody tr"), (row) =>
+  Array.from(row.cells, (cell) => cell.textContent.trim())
+);
+const ukRanks = new Map(rows.map(([rank, , uk]) => [uk, Number(rank)]));
+const shared = rows.filter(([, us]) => ukRanks.has(us)).map(([rank, us]) => ({
+  name: us, us: Number(rank), uk: ukRanks.get(us)
+}));
+const selector = select("#creator");
+selector.selectAll("option.channel").data(shared).join("option").attr("class", "channel")
+  .attr("value", (channel) => channel.name).text((channel) => channel.name);
+
+const svg = select("#ranks");
+const y = scaleLinear().domain([1, 10]).range([40, 290]);
+const left = 64;
+const right = 456;
+const axis = svg.selectAll("g.axis").data([{ label: "U.S.", x: left }, { label: "U.K.", x: right }])
+  .join("g").attr("class", "axis").attr("transform", ({x}) => `translate(${x},0)`);
+axis.append("text").attr("y", 20).attr("text-anchor", "middle").attr("font-weight", "bold").text(({label}) => label);
+axis.append("line").attr("y1", y(1)).attr("y2", y(10)).attr("stroke", "#b9c9c8");
+axis.selectAll("text.tick").data((_, index) => Array.from({length: 10}, (_, i) => ({rank: i + 1, index})))
+  .join("text").attr("class", "tick").attr("x", ({index}) => index ? 15 : -15)
+  .attr("text-anchor", ({index}) => index ? "start" : "end").attr("y", ({rank}) => y(rank))
+  .attr("dy", ".35em").attr("font-size", 15).text(({rank}) => rank);
+const marks = svg.selectAll("g.channel").data(shared, (channel) => channel.name).join("g").attr("class", "channel");
+marks.append("line").attr("x1", left).attr("x2", right).attr("y1", (d) => y(d.us)).attr("y2", (d) => y(d.uk));
+marks.append("circle").attr("cx", left).attr("cy", (d) => y(d.us)).attr("r", 4.5);
+marks.append("circle").attr("cx", right).attr("cy", (d) => y(d.uk)).attr("r", 4.5);
+marks.append("title").text((d) => `${d.name}, U.S. ${d.us}, U.K. ${d.uk}`);
+
+function highlight(name) {
+  const active = shared.find((channel) => channel.name === name);
+  marks.attr("opacity", (channel) => !active || channel === active ? 1 : .25)
+    .attr("stroke", (channel) => channel === active ? "#ac2242" : "#157282")
+    .attr("fill", (channel) => channel === active ? "#ac2242" : "#157282")
+    .select("line").attr("stroke-width", (channel) => channel === active ? 4 : 2.4);
+  if (active) marks.filter((channel) => channel === active).raise();
+  select("#selection").text(active ? `${active.name} · U.S. rank ${active.us} · U.K. rank ${active.uk}` : `${shared.length} of the 10 channels appear in both lists.`);
+}
+selector.on("change", (event) => highlight(event.target.value));
+highlight("");
+document.querySelector("#interactive").hidden = false;
+</script>
+</body>
+</html>
