@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="See how the Instagram and X top-100 creator shortlists overlap when public follower counts were observed on the same UTC date.">
+  <title>How much do two creator shortlists overlap? | FameMetric</title>
+  <style>
+    :root { font: 1rem/1.55 system-ui, sans-serif; color: #15223a; background: #f4f5f9; }
+    body { margin: 0; }
+    main { max-width: 47rem; margin: auto; padding: 2rem 1rem; }
+    h1 { line-height: 1.1; font-size: clamp(2rem, 6vw, 3rem); margin: 0; }
+    h2 { margin: 1.6rem 0 .5rem; font-size: 1.18rem; }
+    p { max-width: 66ch; }
+    figure { margin: 1.5rem 0; padding: .7rem; background: white; border-radius: .8rem; }
+    figcaption { margin: 0 .5rem .5rem; font-size: .9rem; }
+    button { font: inherit; border: 1px solid #53617b; border-radius: .35rem; background: white; color: #17223b; padding: .3rem .6rem; margin: .3rem .25rem; }
+    button[aria-pressed=true] { background: #17223b; color: white; }
+    #plot { width: 100%; height: 212px; }
+    table { width: 100%; border-collapse: collapse; font-size: .88rem; text-align: right; }
+    th, td { padding: .45rem .2rem; border-bottom: 1px solid #c4cada; }
+    th:first-child, td:first-child { text-align: left; }
+    caption { text-align: left; font-weight: 700; }
+    a { color: #294781; text-underline-offset: .15em; }
+    :focus-visible { outline: 3px solid #1672dc; outline-offset: 3px; }
+  </style>
+  <script defer src="./chart.js"></script>
+</head>
+<body>
+<main>
+  <h1>How much do two creator shortlists overlap?</h1>
+  <p>Among profiles on either top-100 shortlist, 6 of 32 appeared on both when follower counts were observed on the same UTC date. For observations on different dates, 40 of 125 appeared on both.</p>
+  <figure hidden id="chart">
+    <div id="app"></div>
+    <figcaption>The unit is one matched creator profile. Each full percentage bar represents the union of the two shortlists in that date group.</figcaption>
+  </figure>
+  <table>
+    <caption>Top-100 shortlist membership with ties included</caption>
+    <thead><tr><th scope="col">Observation dates</th><th scope="col">IG only</th><th scope="col">Both</th><th scope="col">X only</th><th scope="col">Either</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Same UTC date</th><td>12</td><td>6</td><td>14</td><td>32</td></tr>
+      <tr><th scope="row">Different dates</th><td>45</td><td>40</td><td>40</td><td>125</td></tr>
+    </tbody>
+  </table>
+  <h2>What the comparison measures</h2>
+  <p>The source contains 3,036 paired public profiles. Of these, 829 had the same UTC observation date and 2,207 had different dates. We kept the original platform ranks and counted each profile once in the union. Date groups contain different profiles and may differ in other ways. The figures measure shortlist membership among matched profiles.</p>
+  <p><a href="https://famemetric.com/en/research/social-profile-coverage/ig-x?via=fm-recharts-shortlists">Read the full FameMetric comparison</a> · <a href="https://famemetric.com/data/paired-social-profile-ranks/ig-x.csv">Download the dated source CSV</a> · <a href="https://github.com/AndrewRober/which-feed-is-top-heavy/tree/main/creator-shortlists-by-date">View the Recharts source</a></p>
+  <p>Source and publication by FameMetric, with Codex assistance.</p>
+</main>
+</body>
+</html>
