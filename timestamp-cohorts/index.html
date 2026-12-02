@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Same UTC date or within 24 hours? | FameMetric</title>
+  <meta name="description" content="Two reasonable time filters tell different stories in a 219-profile Instagram and X cohort. See which creator records each filter includes.">
+  <link rel="canonical" href="https://andrewrober.github.io/which-feed-is-top-heavy/timestamp-cohorts/">
+  <meta property="og:title" content="Same UTC date or within 24 hours?">
+  <meta property="og:description" content="Two filters select different rows and flip which platform leads in this follower-count comparison.">
+  <meta property="og:image" content="https://andrewrober.github.io/which-feed-is-top-heavy/timestamp-cohorts/timestamp-cohorts.png">
+  <meta property="og:image:width" content="1800">
+  <meta property="og:image:height" content="1020">
+  <meta property="og:image:alt" content="When readings share a UTC date, X leads on more profiles. When they are within 24 hours, Instagram leads on more.">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f7f5ef; color: #101c30; font: 1rem/1.65 system-ui, sans-serif; }
+    main { width: min(100% - 2rem, 52rem); margin: 2rem auto 4rem; }
+    h1 { font-size: clamp(2.25rem, 6.8vw, 4.5rem); line-height: 1.04; letter-spacing: -.054em; margin: .35em 0; }
+    h2 { font-size: clamp(1.25rem, 4vw, 1.65rem); line-height: 1.2; margin: 1.5em 0 .45em; }
+    p { max-width: 67ch; margin: .75em 0; }
+    .brand { font-size: .85rem; letter-spacing: .12em; text-transform: uppercase; }
+    .lead { font-size: 1.18rem; }
+    a { color: #184c74; text-underline-offset: .2em; }
+    figure { margin: 1.75rem 0; border-block: 1px solid #adbacc; padding: .5rem 0 1rem; }
+    img { display: block; width: 100%; height: auto; }
+    figcaption { color: #425473; }
+    table { width: 100%; border-collapse: collapse; margin: 1.25rem 0; font-variant-numeric: tabular-nums; }
+    caption { font-weight: 700; text-align: left; padding-bottom: .55rem; }
+    th, td { padding: .55rem .3rem; text-align: left; border-bottom: solid 1px #adbacc; }
+    thead th { vertical-align: bottom; }
+    summary { cursor: pointer; color: #184c74; font-weight: bold; }
+    details { margin: 1.2rem 0; padding: .8rem; border: 1px solid #adbacc; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="brand"><a href="https://famemetric.com/en/research/india-audience-overlap?via=fm-timestamp-chart">FameMetric research</a></p>
+      <h1>Same UTC date or within 24 hours?</h1>
+      <p class="lead">Change the time rule and the leader changes in this cohort. X has the higher follower count for more profiles on the same UTC date. Instagram leads more often when observations can be up to 24 hours apart.</p>
+    </header>
+    <figure>
+      <img src="timestamp-cohorts.png" width="1800" height="1020" alt="Share of profiles where each platform had the larger recorded follower count for three time rules. Exact counts are in the table.">
+      <figcaption>Each bar uses its own total. These are selected public account records from November 2026 UTC. Some follower counts were rounded by the source.</figcaption>
+    </figure>
+    <table>
+      <caption>Matched profiles by time rule</caption>
+      <thead><tr><th scope="col">Rule</th><th scope="col">Profiles</th><th scope="col">Instagram higher</th><th scope="col">X higher</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Same UTC date</th><td>75</td><td>29</td><td>46</td></tr>
+        <tr><th scope="row">Within 24 hours</th><td>192</td><td>120</td><td>72</td></tr>
+        <tr><th scope="row">All matched rows</th><td>219</td><td>142</td><td>77</td></tr>
+      </tbody>
+    </table>
+    <h2>Try the rule on a near-midnight pair</h2>
+    <p>One reading is at 23:58 UTC and the other is at 00:02 UTC the next day. Which filter keeps the pair?</p>
+    <details>
+      <summary>Reveal the answer</summary>
+      <p>The elapsed-time filter keeps it because the readings are four minutes apart. The calendar-date filter excludes it because midnight falls between them.</p>
+    </details>
+    <p>The two rules compare different sets of profiles. The result describes those records and does not estimate viewer counts, audience geography or a change over time.</p>
+    <p><a href="https://famemetric.com/en/research/india-audience-overlap?via=fm-timestamp-chart">Read the source analysis and look up a creator</a></p>
+    <p><a href="https://famemetric.com/data/research/india-audience-overlap.csv">Download the source CSV</a> · <a href="render.py">Get the chart code</a> · <a href="https://github.com/huggingface/datasets/discussions/9322">Run the analysis in Python</a></p>
+  </main>
+</body>
+</html>
